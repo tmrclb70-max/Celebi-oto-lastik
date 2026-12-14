@@ -230,36 +230,19 @@
 
         .hidden { display: none !important; }
 
-        /* PDF YAZDIRMA TASARIMI (BEYAZ ZEMİN, ŞIK ŞABLON, TEK PARÇA SATIR KORUMALI) */
-        #pdfExportTemplate {
-            display: none;
-            width: 740px;
-            background: #ffffff;
-            color: #000000;
-            padding: 20px;
-            font-family: 'Montserrat', sans-serif;
-            page-break-inside: avoid;
-            break-inside: avoid;
-        }
+        /* PDF E-ARŞİV / FATURA ŞABLONU */
+        #pdfExportTemplate { display: none; background: #ffffff; color: #000000; padding: 20px; font-family: 'Montserrat', sans-serif; }
         #pdfExportTemplate h2 { color: #1e1b4b; margin-bottom: 2px; }
-        #pdfExportTemplate table { width: 100%; border-collapse: collapse; margin-top: 12px; table-layout: fixed; }
+        #pdfExportTemplate table { width: 100%; border-collapse: collapse; margin-top: 10px; table-layout: fixed; }
         #pdfExportTemplate thead { display: table-header-group; }
         #pdfExportTemplate tr,
         #pdfExportTemplate th,
         #pdfExportTemplate td {
-            page-break-inside: avoid !important;
             break-inside: avoid !important;
+            page-break-inside: avoid !important;
         }
-        #pdfExportTemplate th, #pdfExportTemplate td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; font-size: 0.8rem; word-break: break-word; }
+        #pdfExportTemplate th, #pdfExportTemplate td { border: 1px solid #cbd5e1; padding: 6px 7px; text-align: left; font-size: 10.5px; word-break: break-word; }
         #pdfExportTemplate th { background: #1e1b4b; color: #ffffff; }
-
-        @media print {
-            @page { size: auto; margin: 8mm; }
-            #pdfExportTemplate, #pdfExportTemplate tr, #pdfExportTemplate td, #pdfExportTemplate th {
-                break-inside: avoid !important;
-                page-break-inside: avoid !important;
-            }
-        }
 
         @media (max-width: 768px) {
             .header-title h1 { font-size: 1.2rem; }
@@ -1236,77 +1219,83 @@
                 }
 
                 rowsHtml += `
-                    <tr>
-                        <td style="text-align:center; border:1px solid #cbd5e1; padding:6px 4px; font-size:11px;">${index + 1}</td>
-                        <td style="border:1px solid #cbd5e1; padding:6px 6px; font-size:10.5px; word-break:break-word;">${t.date || ''}</td>
-                        <td style="border:1px solid #cbd5e1; padding:6px 6px; font-size:11px; word-break:break-word;"><b>${t.desc}</b></td>
-                        <td style="border:1px solid #cbd5e1; padding:6px 6px; font-size:10.5px; word-break:break-word;">${typeLabel}${t.paymentMethod ? ' (' + t.paymentMethod + ')' : ''}</td>
-                        <td style="text-align:right; border:1px solid #cbd5e1; padding:6px 6px; font-size:11px; font-weight:bold; white-space:nowrap; color:${sign === '+' ? '#16a34a' : '#dc2626'};">
+                    <tr style="break-inside: avoid; page-break-inside: avoid;">
+                        <td style="text-align:center;">${index + 1}</td>
+                        <td>${t.date || ''}</td>
+                        <td><b>${t.desc}</b></td>
+                        <td>${typeLabel}${t.paymentMethod ? ' (' + t.paymentMethod + ')' : ''}</td>
+                        <td style="text-align:right; font-weight:bold; white-space:nowrap; color: ${sign === '+' ? '#16a34a' : '#dc2626'};">
                             ${sign}${formatCurrency(amt)}
                         </td>
-                        <td style="text-align:right; border:1px solid #cbd5e1; padding:6px 6px; font-size:11px; font-weight:bold; white-space:nowrap;">${formatCurrency(bakiye)}</td>
+                        <td style="text-align:right; font-weight:bold; white-space:nowrap;">${formatCurrency(bakiye)}</td>
                     </tr>
                 `;
             });
 
             const todayStr = new Date().toLocaleDateString('tr-TR');
-            const targetWidth = 740;
+            const docNo = 'CLB-' + new Date().getFullYear() + '-' + String(custTx.length + 1).padStart(3, '0');
+            const isCompact = custTx.length <= 14;
+            const padSize = isCompact ? '5px 6px' : '6px 7px';
+            const fontSizeVal = isCompact ? '10px' : '10.5px';
 
-            const tempWrapper = document.createElement('div');
-            tempWrapper.style.position = 'fixed';
-            tempWrapper.style.left = '-10000px';
-            tempWrapper.style.top = '0';
-            tempWrapper.style.width = targetWidth + 'px';
-            tempWrapper.style.background = '#ffffff';
-            tempWrapper.style.color = '#000000';
-            tempWrapper.style.padding = '20px';
-            tempWrapper.style.boxSizing = 'border-box';
-            tempWrapper.style.fontFamily = "'Montserrat', sans-serif";
-            tempWrapper.style.zIndex = '99999';
+            const tempEl = document.createElement('div');
+            tempEl.style.width = '740px';
+            tempEl.style.background = '#ffffff';
+            tempEl.style.color = '#0f172a';
+            tempEl.style.padding = isCompact ? '14px 18px' : '18px 20px';
+            tempEl.style.boxSizing = 'border-box';
+            tempEl.style.fontFamily = "'Montserrat', sans-serif";
 
-            tempWrapper.innerHTML = `
-                <div style="border-bottom: 3px solid #f59e0b; padding-bottom: 10px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+            tempEl.innerHTML = `
+                <div style="border: 2px solid #1e1b4b; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; break-inside: avoid; page-break-inside: avoid;">
                     <div>
-                        <h1 style="color: #1e1b4b; font-size: 20px; font-weight: 900; margin: 0;">ÇELEBİ OTO LASTİK</h1>
-                        <p style="color: #d97706; font-size: 11.5px; font-weight: bold; margin-top: 2px;">"Yolunuzda Güven, Lastiğinizde Kalite"</p>
+                        <div style="display: inline-block; background: #fef3c7; color: #92400e; font-size: 9.5px; font-weight: 800; padding: 2px 8px; border-radius: 4px; margin-bottom: 4px;">E-ARŞİV / CARİ HESAP EKSTRESİ</div>
+                        <h1 style="color: #1e1b4b; font-size: 19px; font-weight: 900; margin: 0;">ÇELEBİ OTO LASTİK</h1>
+                        <p style="color: #d97706; font-size: 11px; font-weight: 700; margin-top: 2px;">"Yolunuzda Güven, Lastiğinizde Kalite"</p>
                     </div>
-                    <div style="text-align: right; font-size: 11px; color: #475569; white-space: nowrap;">
-                        <b>Ekstre Tarihi:</b> ${todayStr}<br>
-                        <b>Cari Tipi:</b> Müşteri Hesabı
+                    <div style="text-align: right; font-size: 10.5px; color: #334155; line-height: 1.5; white-space: nowrap;">
+                        <b>Belge No:</b> ${docNo}<br>
+                        <b>Düzenleme Tarihi:</b> ${todayStr}<br>
+                        <b>Belge Türü:</b> Cari Hesap Özeti
                     </div>
                 </div>
 
-                <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px;">
-                    <h3 style="margin: 0 0 4px 0; color: #0f172a; font-size: 14px;">MÜŞTERİ BİLGİLERİ</h3>
-                    <p style="margin: 0; font-size: 13px; font-weight: bold; color: #1e293b;">Müşteri / Firma Adı: ${activeCustomer.name}</p>
-                    <p style="margin: 2px 0 0 0; font-size: 12px; color: #64748b;">Telefon: ${activeCustomer.phone || 'Belirtilmedi'}</p>
+                <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; break-inside: avoid; page-break-inside: avoid;">
+                    <div>
+                        <div style="font-size: 10px; font-weight: 800; color: #64748b; text-transform: uppercase;">SAYIN MÜŞTERİ / FİRMA</div>
+                        <div style="font-size: 13.5px; font-weight: 900; color: #0f172a; margin-top: 2px;">${activeCustomer.name}</div>
+                        <div style="font-size: 11px; color: #475569; margin-top: 2px;">Telefon: ${activeCustomer.phone || 'Belirtilmedi'}</div>
+                    </div>
+                    <div style="text-align: right; font-size: 11px; color: #475569;">
+                        <b>Toplam Hareket:</b> ${custTx.length} adet
+                    </div>
                 </div>
 
-                <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+                <div style="display: flex; gap: 8px; margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid;">
                     <div style="flex:1; background: #ecfdf5; border: 1px solid #10b981; padding: 8px; border-radius: 6px; text-align: center;">
-                        <span style="font-size: 10px; color: #047857; font-weight: bold;">TOPLAM BORÇ / ALACAK</span><br>
-                        <b style="font-size: 14px; color: #047857;">${formatCurrency(toplamBorc)}</b>
+                        <span style="font-size: 9.5px; color: #047857; font-weight: 800;">TOPLAM BORÇ / ALACAK</span><br>
+                        <b style="font-size: 13.5px; color: #047857;">${formatCurrency(toplamBorc)}</b>
                     </div>
                     <div style="flex:1; background: #fef2f2; border: 1px solid #ef4444; padding: 8px; border-radius: 6px; text-align: center;">
-                        <span style="font-size: 10px; color: #b91c1c; font-weight: bold;">TOPLAM ÖDEME</span><br>
-                        <b style="font-size: 14px; color: #b91c1c;">${formatCurrency(toplamOdeme)}</b>
+                        <span style="font-size: 9.5px; color: #b91c1c; font-weight: 800;">TOPLAM ÖDEME</span><br>
+                        <b style="font-size: 13.5px; color: #b91c1c;">${formatCurrency(toplamOdeme)}</b>
                     </div>
                     <div style="flex:1; background: #fffbeb; border: 1px solid #f59e0b; padding: 8px; border-radius: 6px; text-align: center;">
-                        <span style="font-size: 10px; color: #b45309; font-weight: bold;">GÜNCEL NET BAKİYE</span><br>
-                        <b style="font-size: 14px; color: #b45309;">${formatCurrency(bakiye)}</b>
+                        <span style="font-size: 9.5px; color: #b45309; font-weight: 800;">GÜNCEL NET BAKİYE</span><br>
+                        <b style="font-size: 13.5px; color: #b45309;">${formatCurrency(bakiye)}</b>
                     </div>
                 </div>
 
-                <h3 style="font-size: 13px; color: #1e1b4b; margin-bottom: 6px;">HESAP HAREKETLERİ DETAYI</h3>
+                <div style="font-size: 12px; font-weight: 800; color: #1e1b4b; margin-bottom: 6px; break-inside: avoid; page-break-inside: avoid;">HESAP HAREKETLERİ DÖKÜMÜ</div>
                 <table style="width: 100%; border-collapse: collapse; table-layout: fixed;">
                     <thead>
-                        <tr>
-                            <th style="width: 32px; text-align:center; background:#1e1b4b; color:#ffffff; border:1px solid #cbd5e1; padding:6px 4px; font-size:10.5px;">#</th>
-                            <th style="width: 82px; text-align:left; background:#1e1b4b; color:#ffffff; border:1px solid #cbd5e1; padding:6px 6px; font-size:10.5px;">Tarih</th>
-                            <th style="width: 196px; text-align:left; background:#1e1b4b; color:#ffffff; border:1px solid #cbd5e1; padding:6px 6px; font-size:10.5px;">Açıklama / Yapılan İş</th>
-                            <th style="width: 120px; text-align:left; background:#1e1b4b; color:#ffffff; border:1px solid #cbd5e1; padding:6px 6px; font-size:10.5px;">İşlem Türü</th>
-                            <th style="width: 105px; text-align:right; background:#1e1b4b; color:#ffffff; border:1px solid #cbd5e1; padding:6px 6px; font-size:10.5px;">Tutar</th>
-                            <th style="width: 115px; text-align:right; background:#1e1b4b; color:#ffffff; border:1px solid #cbd5e1; padding:6px 6px; font-size:10.5px;">Bakiye</th>
+                        <tr style="break-inside: avoid; page-break-inside: avoid;">
+                            <th style="width: 30px; text-align:center; background:#1e1b4b; color:#ffffff; border:1px solid #cbd5e1; padding:${padSize}; font-size:${fontSizeVal};">#</th>
+                            <th style="width: 82px; background:#1e1b4b; color:#ffffff; border:1px solid #cbd5e1; padding:${padSize}; font-size:${fontSizeVal};">Tarih</th>
+                            <th style="width: 198px; background:#1e1b4b; color:#ffffff; border:1px solid #cbd5e1; padding:${padSize}; font-size:${fontSizeVal};">Açıklama / Yapılan İş</th>
+                            <th style="width: 120px; background:#1e1b4b; color:#ffffff; border:1px solid #cbd5e1; padding:${padSize}; font-size:${fontSizeVal};">İşlem Türü</th>
+                            <th style="width: 102px; text-align:right; background:#1e1b4b; color:#ffffff; border:1px solid #cbd5e1; padding:${padSize}; font-size:${fontSizeVal};">Tutar</th>
+                            <th style="width: 108px; text-align:right; background:#1e1b4b; color:#ffffff; border:1px solid #cbd5e1; padding:${padSize}; font-size:${fontSizeVal};">Bakiye</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1314,57 +1303,34 @@
                     </tbody>
                 </table>
 
-                <div style="margin-top: 16px; border-top: 1px solid #e2e8f0; padding-top: 8px; text-align: center; font-size: 10px; color: #94a3b8;">
-                    Bu ekstre Çelebi Oto Lastik Cari Hesap Sistemi tarafından otomatik oluşturulmuştur.
+                <div style="margin-top: 14px; border-top: 1px solid #cbd5e1; padding-top: 8px; display: flex; justify-content: space-between; font-size: 9.5px; color: #64748b; break-inside: avoid; page-break-inside: avoid;">
+                    <span>Çelebi Oto Lastik Cari Hesap Sistemi</span>
+                    <span>Bilgi Amaçlı Hesap Ekstresidir</span>
                 </div>
             `;
 
-            document.body.appendChild(tempWrapper);
+            tempEl.querySelectorAll('td, th').forEach(cell => {
+                cell.style.padding = padSize;
+                cell.style.fontSize = fontSizeVal;
+            });
+
+            document.body.appendChild(tempEl);
 
             const cleanName = activeCustomer.name.replace(/\s+/g, '_');
-            const fileName = `Celebi_Oto_Lastik_${cleanName}_Ekstre.pdf`;
+            const opt = {
+                margin:       [6, 6, 6, 6],
+                filename:     `Celebi_Oto_Lastik_${cleanName}_Ekstre.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, logging: false, width: 740, windowWidth: 740 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['css', 'legacy'] }
+            };
 
-            const canvasScale = 2;
-            html2pdf().set({
-                margin: 0,
-                filename: fileName,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: {
-                    scale: canvasScale,
-                    useCORS: true,
-                    logging: false,
-                    width: targetWidth,
-                    windowWidth: targetWidth,
-                    scrollX: 0,
-                    scrollY: 0
-                },
-                jsPDF: { unit: 'pt', format: 'a4', orientation: 'portrait' }
-            }).from(tempWrapper).toCanvas().get('canvas').then((canvas) => {
-                const { jsPDF } = window.jspdf || (window.html2pdf && window.html2pdf.jsPDF ? { jsPDF: window.html2pdf.jsPDF } : {});
-                const imgData = canvas.toDataURL('image/jpeg', 0.98);
-                const pdfWidthPt = 595.28;
-                const pdfHeightPt = (canvas.height * pdfWidthPt) / canvas.width;
-
-                const pdfDoc = new jsPDF({
-                    orientation: 'portrait',
-                    unit: 'pt',
-                    format: [pdfWidthPt, pdfHeightPt]
-                });
-
-                pdfDoc.addImage(imgData, 'JPEG', 0, 0, pdfWidthPt, pdfHeightPt);
-                pdfDoc.save(fileName);
+            html2pdf().set(opt).from(tempEl).save().then(() => {
+                if (tempEl && tempEl.parentNode) tempEl.parentNode.removeChild(tempEl);
             }).catch(() => {
-                html2pdf().set({
-                    margin: 5,
-                    filename: fileName,
-                    image: { type: 'jpeg', quality: 0.98 },
-                    html2canvas: { scale: 2, useCORS: true, width: targetWidth, windowWidth: targetWidth },
-                    jsPDF: { unit: 'mm', format: [210, 420], orientation: 'portrait' }
-                }).from(tempWrapper).save();
-            }).finally(() => {
-                if (tempWrapper && tempWrapper.parentNode) {
-                    tempWrapper.parentNode.removeChild(tempWrapper);
-                }
+                if (tempEl && tempEl.parentNode) tempEl.parentNode.removeChild(tempEl);
+                alert('PDF oluşturulurken bir sorun oluştu, lütfen tekrar deneyin.');
             });
         }
 
