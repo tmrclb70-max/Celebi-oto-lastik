@@ -1182,7 +1182,7 @@
             document.getElementById('vadeModal').style.display = 'flex';
         }
 
-        function generateCustomerPDF() {
+        async function generateCustomerPDF() {
             if (!activeCustomer) return;
 
             const custTx = transactions.filter(t => t.customerId === activeCustomer.id);
@@ -1219,7 +1219,7 @@
                 }
 
                 rowsHtml += `
-                    <tr>
+                    <tr style="break-inside: avoid; page-break-inside: avoid;">
                         <td style="text-align:center;">${index + 1}</td>
                         <td>${t.date || ''}</td>
                         <td><b>${t.desc}</b></td>
@@ -1235,143 +1235,135 @@
             const todayStr = new Date().toLocaleDateString('tr-TR');
             const docNo = 'CLB-' + new Date().getFullYear() + '-' + String(custTx.length + 1).padStart(3, '0');
             const isCompact = custTx.length <= 15;
+            const padSize = isCompact ? '5px 6px' : '6px 7px';
+            const fontSizeVal = isCompact ? '10px' : '10.5px';
 
-            const printHtml = `
-                <!DOCTYPE html>
-                <html lang="tr">
-                <head>
-                    <meta charset="UTF-8">
-                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                    <title>Çelebi Oto Lastik - ${activeCustomer.name} Ekstre</title>
-                    <style>
-                        @page { size: A4 portrait; margin: ${isCompact ? '8mm' : '10mm'}; }
-                        * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
-                        body { margin: 0; padding: 12px; background: #ffffff; color: #0f172a; }
-                        .doc-header { border: 2px solid #1e1b4b; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; break-inside: avoid; page-break-inside: avoid; }
-                        .badge { display: inline-block; background: #fef3c7; color: #92400e; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 4px; }
-                        .brand-title { font-size: 19px; font-weight: 900; color: #1e1b4b; margin: 0; }
-                        .brand-slogan { font-size: 11px; font-weight: 700; color: #d97706; margin-top: 2px; }
-                        .meta-box { font-size: 11px; color: #334155; text-align: right; line-height: 1.5; }
-                        .customer-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; break-inside: avoid; page-break-inside: avoid; }
-                        .summary-row { display: flex; gap: 8px; margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
-                        .sum-card { flex: 1; border-radius: 6px; padding: 8px; text-align: center; border: 1px solid #cbd5e1; }
-                        .sum-card.borc { background: #ecfdf5; border-color: #10b981; color: #047857; }
-                        .sum-card.odeme { background: #fef2f2; border-color: #ef4444; color: #b91c1c; }
-                        .sum-card.bakiye { background: #fffbeb; border-color: #f59e0b; color: #b45309; }
-                        .sum-label { font-size: 10px; font-weight: 700; display: block; margin-bottom: 2px; }
-                        .sum-val { font-size: 14px; font-weight: 900; }
-                        .sec-title { font-size: 12px; font-weight: 800; color: #1e1b4b; margin-bottom: 6px; break-inside: avoid; page-break-inside: avoid; }
-                        table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-                        thead { display: table-header-group; }
-                        tr { break-inside: avoid; page-break-inside: avoid; }
-                        th, td { border: 1px solid #cbd5e1; padding: ${isCompact ? '5px 6px' : '6px 7px'}; font-size: ${isCompact ? '10.5px' : '11px'}; word-wrap: break-word; text-align: left; }
-                        th { background: #1e1b4b; color: #ffffff; font-weight: 700; }
-                        .doc-footer { margin-top: 14px; border-top: 1px solid #cbd5e1; padding-top: 8px; display: flex; justify-content: space-between; font-size: 10px; color: #64748b; break-inside: avoid; page-break-inside: avoid; }
-                        .no-print-bar { margin-bottom: 12px; text-align: right; }
-                        .print-btn { background: #1e1b4b; color: #ffffff; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-                        @media print {
-                            body { padding: 0; }
-                            .no-print-bar { display: none !important; }
-                        }
-                    </style>
-                </head>
-                <body>
-                    <div class="no-print-bar">
-                        <button class="print-btn" onclick="window.print()">Yazdır / PDF Kaydet</button>
-                    </div>
-                    <div class="doc-header">
-                        <div>
-                            <span class="badge">E-ARŞİV / CARİ HESAP EKSTRESİ</span>
-                            <h1 class="brand-title">ÇELEBİ OTO LASTİK</h1>
-                            <div class="brand-slogan">"Yolunuzda Güven, Lastiğinizde Kalite"</div>
-                        </div>
-                        <div class="meta-box">
-                            <b>Belge No:</b> ${docNo}<br>
-                            <b>Tarih:</b> ${todayStr}<br>
-                            <b>Cari:</b> Müşteri Hesabı
-                        </div>
-                    </div>
+            const tempEl = document.createElement('div');
+            tempEl.style.width = '740px';
+            tempEl.style.background = '#ffffff';
+            tempEl.style.color = '#0f172a';
+            tempEl.style.padding = isCompact ? '14px 18px' : '18px 20px';
+            tempEl.style.boxSizing = 'border-box';
+            tempEl.style.fontFamily = 'Arial, Helvetica, sans-serif';
 
-                    <div class="customer-box">
-                        <div>
-                            <div style="font-size:10px; font-weight:700; color:#64748b;">SAYIN MÜŞTERİ / FİRMA</div>
-                            <div style="font-size:14px; font-weight:800; margin-top:2px;">${activeCustomer.name}</div>
-                            <div style="font-size:11px; color:#475569; margin-top:2px;">Telefon: ${activeCustomer.phone || 'Belirtilmedi'}</div>
-                        </div>
-                        <div style="font-size:11px; color:#475569; text-align:right;">
-                            <b>Hareket Sayısı:</b> ${custTx.length}
-                        </div>
+            tempEl.innerHTML = `
+                <div style="border: 2px solid #1e1b4b; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; break-inside: avoid; page-break-inside: avoid;">
+                    <div>
+                        <div style="display: inline-block; background: #fef3c7; color: #92400e; font-size: 9.5px; font-weight: 800; padding: 2px 8px; border-radius: 4px; margin-bottom: 4px;">E-ARŞİV / CARİ HESAP EKSTRESİ</div>
+                        <h1 style="color: #1e1b4b; font-size: 19px; font-weight: 900; margin: 0;">ÇELEBİ OTO LASTİK</h1>
+                        <p style="color: #d97706; font-size: 11px; font-weight: 700; margin-top: 2px;">"Yolunuzda Güven, Lastiğinizde Kalite"</p>
                     </div>
-
-                    <div class="summary-row">
-                        <div class="sum-card borc">
-                            <span class="sum-label">TOPLAM BORÇ / ALACAK</span>
-                            <span class="sum-val">${formatCurrency(toplamBorc)}</span>
-                        </div>
-                        <div class="sum-card odeme">
-                            <span class="sum-label">TOPLAM ÖDEME</span>
-                            <span class="sum-val">${formatCurrency(toplamOdeme)}</span>
-                        </div>
-                        <div class="sum-card bakiye">
-                            <span class="sum-label">GÜNCEL NET BAKİYE</span>
-                            <span class="sum-val">${formatCurrency(bakiye)}</span>
-                        </div>
+                    <div style="text-align: right; font-size: 10.5px; color: #334155; line-height: 1.5; white-space: nowrap;">
+                        <b>Belge No:</b> ${docNo}<br>
+                        <b>Düzenleme Tarihi:</b> ${todayStr}<br>
+                        <b>Belge Türü:</b> Cari Hesap Özeti
                     </div>
+                </div>
 
-                    <div class="sec-title">HESAP HAREKETLERİ DÖKÜMÜ</div>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th style="width:32px; text-align:center;">#</th>
-                                <th style="width:86px;">Tarih</th>
-                                <th style="width:195px;">Açıklama / Yapılan İş</th>
-                                <th style="width:125px;">İşlem Türü</th>
-                                <th style="width:100px; text-align:right;">Tutar</th>
-                                <th style="width:105px; text-align:right;">Bakiye</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${rowsHtml || '<tr><td colspan="6" style="text-align:center;">Kayıtlı hareket yok.</td></tr>'}
-                        </tbody>
-                    </table>
-
-                    <div class="doc-footer">
-                        <span>Çelebi Oto Lastik Cari Hesap Sistemi</span>
-                        <span>Bilgi Amaçlı Hesap Ekstresidir</span>
+                <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; break-inside: avoid; page-break-inside: avoid;">
+                    <div>
+                        <div style="font-size: 10px; font-weight: 800; color: #64748b; text-transform: uppercase;">SAYIN MÜŞTERİ / FİRMA</div>
+                        <div style="font-size: 13.5px; font-weight: 900; color: #0f172a; margin-top: 2px;">${activeCustomer.name}</div>
+                        <div style="font-size: 11px; color: #475569; margin-top: 2px;">Telefon: ${activeCustomer.phone || 'Belirtilmedi'}</div>
                     </div>
-                </body>
-                </html>
+                    <div style="text-align: right; font-size: 11px; color: #475569;">
+                        <b>Toplam Hareket:</b> ${custTx.length} adet
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 8px; margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid;">
+                    <div style="flex:1; background: #ecfdf5; border: 1px solid #10b981; padding: 8px; border-radius: 6px; text-align: center;">
+                        <span style="font-size: 9.5px; color: #047857; font-weight: 800;">TOPLAM BORÇ / ALACAK</span><br>
+                        <b style="font-size: 13.5px; color: #047857;">${formatCurrency(toplamBorc)}</b>
+                    </div>
+                    <div style="flex:1; background: #fef2f2; border: 1px solid #ef4444; padding: 8px; border-radius: 6px; text-align: center;">
+                        <span style="font-size: 9.5px; color: #b91c1c; font-weight: 800;">TOPLAM ÖDEME</span><br>
+                        <b style="font-size: 13.5px; color: #b91c1c;">${formatCurrency(toplamOdeme)}</b>
+                    </div>
+                    <div style="flex:1; background: #fffbeb; border: 1px solid #f59e0b; padding: 8px; border-radius: 6px; text-align: center;">
+                        <span style="font-size: 9.5px; color: #b45309; font-weight: 800;">GÜNCEL NET BAKİYE</span><br>
+                        <b style="font-size: 13.5px; color: #b45309;">${formatCurrency(bakiye)}</b>
+                    </div>
+                </div>
+
+                <div style="font-size: 12px; font-weight: 800; color: #1e1b4b; margin-bottom: 6px; break-inside: avoid; page-break-inside: avoid;">HESAP HAREKETLERİ DÖKÜMÜ</div>
+                <table style="width: 100%; border-collapse: collapse; table-layout: fixed;">
+                    <thead>
+                        <tr style="break-inside: avoid; page-break-inside: avoid;">
+                            <th style="width: 30px; text-align:center; background:#1e1b4b; color:#ffffff; border:1px solid #cbd5e1; padding:${padSize}; font-size:${fontSizeVal};">#</th>
+                            <th style="width: 82px; background:#1e1b4b; color:#ffffff; border:1px solid #cbd5e1; padding:${padSize}; font-size:${fontSizeVal};">Tarih</th>
+                            <th style="width: 198px; background:#1e1b4b; color:#ffffff; border:1px solid #cbd5e1; padding:${padSize}; font-size:${fontSizeVal};">Açıklama / Yapılan İş</th>
+                            <th style="width: 120px; background:#1e1b4b; color:#ffffff; border:1px solid #cbd5e1; padding:${padSize}; font-size:${fontSizeVal};">İşlem Türü</th>
+                            <th style="width: 102px; text-align:right; background:#1e1b4b; color:#ffffff; border:1px solid #cbd5e1; padding:${padSize}; font-size:${fontSizeVal};">Tutar</th>
+                            <th style="width: 108px; text-align:right; background:#1e1b4b; color:#ffffff; border:1px solid #cbd5e1; padding:${padSize}; font-size:${fontSizeVal};">Bakiye</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rowsHtml || '<tr><td colspan="6" style="text-align:center; border:1px solid #cbd5e1; padding:8px;">Kayıtlı hareket yok.</td></tr>'}
+                    </tbody>
+                </table>
+
+                <div style="margin-top: 14px; border-top: 1px solid #cbd5e1; padding-top: 8px; display: flex; justify-content: space-between; font-size: 9.5px; color: #64748b; break-inside: avoid; page-break-inside: avoid;">
+                    <span>Çelebi Oto Lastik Cari Hesap Sistemi</span>
+                    <span>Bilgi Amaçlı Hesap Ekstresidir</span>
+                </div>
             `;
 
-            const win = window.open('', '_blank');
-            if (win && win.document) {
-                win.document.open();
-                win.document.write(printHtml);
-                win.document.close();
-                win.focus();
-                setTimeout(() => {
-                    try { win.print(); } catch (e) {}
-                }, 300);
-            } else {
-                const iframe = document.createElement('iframe');
-                iframe.style.position = 'fixed';
-                iframe.style.right = '0';
-                iframe.style.bottom = '0';
-                iframe.style.width = '0';
-                iframe.style.height = '0';
-                iframe.style.border = '0';
-                document.body.appendChild(iframe);
-                const iDoc = iframe.contentWindow.document;
-                iDoc.open();
-                iDoc.write(printHtml);
-                iDoc.close();
-                iframe.contentWindow.focus();
-                setTimeout(() => {
-                    try { iframe.contentWindow.print(); } catch (e) {}
-                    setTimeout(() => {
-                        if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
-                    }, 1500);
-                }, 300);
+            tempEl.querySelectorAll('td, th').forEach(cell => {
+                cell.style.padding = padSize;
+                cell.style.fontSize = fontSizeVal;
+            });
+
+            document.body.appendChild(tempEl);
+
+            const cleanName = activeCustomer.name
+                .replace(/[çÇ]/g, 'c')
+                .replace(/[ğĞ]/g, 'g')
+                .replace(/[ıİ]/g, 'i')
+                .replace(/[öÖ]/g, 'o')
+                .replace(/[şŞ]/g, 's')
+                .replace(/[üÜ]/g, 'u')
+                .replace(/[^a-zA-Z0-9_-]+/g, '_');
+
+            const fileName = `Celebi_Oto_Lastik_${cleanName}_Ekstre.pdf`;
+            const opt = {
+                margin:      [6, 6, 6, 6],
+                filename:    fileName,
+                image:       { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, logging: false, width: 740, windowWidth: 740 },
+                jsPDF:       { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:   { mode: ['css', 'legacy'] }
+            };
+
+            try {
+                const pdfBlob = await html2pdf().set(opt).from(tempEl).toPdf().output('blob');
+                const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
+
+                if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+                    await navigator.share({
+                        files: [pdfFile],
+                        title: fileName
+                    });
+                } else {
+                    const url = URL.createObjectURL(pdfBlob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = fileName;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(url), 4000);
+                    alert('PDF indirildi. WhatsApp\'ta "+" -> "Belge" seçerek gönderebilirsiniz.');
+                }
+            } catch (err) {
+                if (err && err.name === 'AbortError') {
+                    return;
+                }
+                alert('PDF paylaşılırken bir sorun oluştu, lütfen tekrar deneyin.');
+            } finally {
+                if (tempEl && tempEl.parentNode) {
+                    tempEl.parentNode.removeChild(tempEl);
+                }
             }
         }
 
