@@ -150,8 +150,8 @@
             gap: 12px;
         }
         .logo-preview-box img {
-            width: 54px;
-            height: 54px;
+            width: 58px;
+            height: 58px;
             object-fit: contain;
             background: #ffffff;
             border-radius: 6px;
@@ -602,7 +602,7 @@
                 <label><i class="fa-solid fa-folder-open"></i> Bilgisayardan Ekstre Logosu Seç</label>
                 <input type="file" id="logoFileInput" class="form-control" accept="image/*" onchange="handleLogoFileSelect(event)">
                 <div class="settings-help">
-                    Bilgisayarındaki PNG, JPG veya WEBP logo dosyasını seçtiğinde otomatik kaydedilir ve ekstre belgesinin üst kısmında görünür.
+                    Bilgisayarındaki PNG, JPG veya WEBP logo dosyasını seçtiğinde doğrudan ekstre belgesinin içine gömülür; belgeyi başka cihazda veya WhatsApp'ta açsan bile logo görünür.
                 </div>
                 <div id="logoPreviewBox" class="logo-preview-box hidden">
                     <img id="logoPreviewImg" src="" alt="Seçilen Logo">
@@ -638,7 +638,12 @@
         let kasaRecords = [];
         let activeCustomer = null;
         let currentPassword = localStorage.getItem('celebi_cari_pass') || 'çelebi166';
-        let savedLogoData = localStorage.getItem('celebi_ekstre_logo_data') || '';
+        let savedLogoData = '';
+        try {
+            savedLogoData = localStorage.getItem('celebi_ekstre_logo_data') || '';
+        } catch (e) {
+            savedLogoData = '';
+        }
 
         try {
             const localKasa = localStorage.getItem('celebi_local_kasa');
@@ -716,9 +721,9 @@
             const status = document.getElementById('logoPreviewStatus');
             if (!box || !img || !status) return;
 
-            if (savedLogoData) {
+            if (savedLogoData && savedLogoData.startsWith('data:image/')) {
                 img.src = savedLogoData;
-                status.textContent = 'Logo kaydedildi. Ekstre belgesinde görünür.';
+                status.textContent = 'Logo seçildi ve ekstre belgesine eklenecek.';
                 box.classList.remove('hidden');
             } else {
                 img.src = '';
@@ -737,9 +742,10 @@
         function compressLogoImage(file, callback) {
             const reader = new FileReader();
             reader.onload = function(e) {
+                const rawDataUrl = e.target.result;
                 const img = new Image();
                 img.onload = function() {
-                    const maxSize = 220;
+                    const maxSize = 160;
                     let width = img.width;
                     let height = img.height;
 
@@ -762,13 +768,13 @@
                     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
                     const mimeType = file.type === 'image/jpeg' ? 'image/jpeg' : 'image/png';
-                    const dataUrl = canvas.toDataURL(mimeType, 0.9);
-                    callback(dataUrl);
+                    const compressedUrl = canvas.toDataURL(mimeType, 0.85);
+                    callback(compressedUrl || rawDataUrl);
                 };
                 img.onerror = function() {
-                    callback(e.target.result);
+                    callback(rawDataUrl);
                 };
-                img.src = e.target.result;
+                img.src = rawDataUrl;
             };
             reader.readAsDataURL(file);
         }
@@ -782,20 +788,22 @@
             }
 
             compressLogoImage(file, function(dataUrl) {
+                savedLogoData = dataUrl;
                 try {
                     localStorage.setItem('celebi_ekstre_logo_data', dataUrl);
-                    savedLogoData = dataUrl;
-                    updateLogoPreviewUI();
-                    alert('Logo bilgisayardan seçilip kaydedildi! Artık ekstre belgelerinde görünecek.');
                 } catch (err) {
-                    alert('Logo boyutu tarayıcı hafızasına sığmadı, daha küçük bir görsel seçin.');
+                    // Tarayıcı kotası dolsa bile bellek içi savedLogoData ile ekstreye gömülür
                 }
+                updateLogoPreviewUI();
+                alert('Logo seçildi! Oluşturacağın ekstre belgesinin üst kısmında görünecek.');
             });
         }
 
         function clearLogoData() {
             savedLogoData = '';
-            localStorage.removeItem('celebi_ekstre_logo_data');
+            try {
+                localStorage.removeItem('celebi_ekstre_logo_data');
+            } catch (e) {}
             const fileInput = document.getElementById('logoFileInput');
             if (fileInput) fileInput.value = '';
             updateLogoPreviewUI();
@@ -1378,9 +1386,18 @@
                 </svg>
               </div>`;
 
-            const safeLogoSrc = (savedLogoData && savedLogoData.startsWith('data:image/')) ? savedLogoData : '';
+            let activeLogoSrc = savedLogoData;
+            if (!activeLogoSrc) {
+                try {
+                    activeLogoSrc = localStorage.getItem('celebi_ekstre_logo_data') || '';
+                } catch (e) {
+                    activeLogoSrc = '';
+                }
+            }
+
+            const safeLogoSrc = (activeLogoSrc && activeLogoSrc.startsWith('data:image/')) ? activeLogoSrc : '';
             const logoBlockHtml = safeLogoSrc
-                ? `<img src="${safeLogoSrc}" alt="Çelebi Oto Lastik Logo" class="logo-img">`
+                ? `<div class="logo-frame"><img src="${safeLogoSrc}" alt="Çelebi Oto Lastik Logo" class="logo-img"></div>`
                 : fallbackLogoHtml;
 
             const docHtml = `<!DOCTYPE html>
@@ -1426,8 +1443,8 @@
     gap: 14px;
   }
   .logo-box {
-    width: 54px;
-    height: 54px;
+    width: 58px;
+    height: 58px;
     border-radius: 10px;
     background: rgba(245, 158, 11, 0.14);
     border: 1.5px solid #f59e0b;
@@ -1436,15 +1453,26 @@
     justify-content: center;
     flex-shrink: 0;
   }
-  .logo-img {
-    width: 54px;
-    height: 54px;
+  .logo-frame {
+    width: 64px;
+    height: 64px;
     border-radius: 10px;
-    object-fit: contain;
     background: #ffffff;
-    padding: 3px;
-    border: 1.5px solid #f59e0b;
+    border: 2px solid #f59e0b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
     flex-shrink: 0;
+    overflow: hidden;
+  }
+  .logo-img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
   }
   .badge {
     display: inline-block;
