@@ -121,6 +121,24 @@
         }
         .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(245, 158, 11, 0.6); }
 
+        .btn-secondary-outline {
+            width: 100%;
+            margin-top: 8px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-main);
+            font-weight: 700;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-secondary-outline:hover { border-color: var(--accent-yellow); color: var(--accent-yellow); }
+
         /* SEKMELER VE KARTLAR */
         .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px; }
         .summary-card { 
@@ -185,6 +203,9 @@
         .modal-header h3 { color: var(--accent-yellow); font-size: 1.15rem; }
         .close-btn { font-size: 1.8rem; cursor: pointer; color: var(--text-muted); line-height: 1; }
 
+        .settings-divider { border: 0; border-top: 1px solid var(--card-border); margin: 16px 0; }
+        .settings-help { font-size: 0.75rem; color: var(--text-muted); margin-top: 5px; line-height: 1.4; }
+
         .tx-history { margin-top: 15px; display: flex; flex-direction: column; gap: 8px; }
         .tx-item { background: #0b0f19; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
         .tx-desc { font-size: 0.9rem; font-weight: 700; color: #fff; }
@@ -204,7 +225,7 @@
         .btn-sm-icon:hover { border-color: var(--accent-yellow); color: var(--accent-yellow); background: rgba(245, 158, 11, 0.15); }
         .btn-sm-del:hover { border-color: var(--danger-color); color: var(--danger-color); background: rgba(239, 68, 68, 0.15); }
 
-        /* BELGE / WHATSAPP PAYLAŞIM BUTONU */
+        /* EKSTRE BELGE / WHATSAPP PAYLAŞIM BUTONU */
         .btn-pdf-big { 
             width: 100%; 
             background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); 
@@ -546,18 +567,31 @@
         </div>
     </div>
 
-    <!-- ŞİFRE DEĞİŞTİRME MODAL -->
+    <!-- AYARLAR MODAL (LOGO URL + ŞİFRE) -->
     <div id="passModal" class="modal">
-        <div class="modal-content" style="max-width: 450px;">
+        <div class="modal-content" style="max-width: 480px;">
             <div class="modal-header">
-                <h3><i class="fa-solid fa-key"></i> Şifre Değiştir</h3>
+                <h3><i class="fa-solid fa-gear"></i> Ayarlar</h3>
                 <span class="close-btn" onclick="closeModal('passModal')">&times;</span>
             </div>
+
             <div class="form-group">
-                <label>Yeni Giriş Şifresi *</label>
-                <input type="password" id="newPassInput" class="form-control" placeholder="Yeni Şifreniz">
+                <label><i class="fa-solid fa-image"></i> Ekstre Logo URL'si</label>
+                <input type="url" id="logoUrlInput" class="form-control" placeholder="https://.../logo.png">
+                <div class="settings-help">
+                    Bilgisayardan veya tarayıcıdan bu alana logo bağlantısını yapıştırıp kaydettiğinde, oluşturulan ekstre belgesinin üst kısmında otomatik görünür.
+                </div>
+                <button class="btn-primary" style="margin-top: 10px; background: var(--success-color); color: white;" onclick="saveLogoUrl()"><i class="fa-solid fa-check"></i> Logo URL'sini Kaydet</button>
+                <button class="btn-secondary-outline" onclick="clearLogoUrl()"><i class="fa-solid fa-trash"></i> Logoyu Temizle (Varsayılan Simge)</button>
             </div>
-            <button class="btn-primary" style="background: var(--blue-color); color: white;" onclick="saveNewPassword()"><i class="fa-solid fa-floppy-disk"></i> Şifreyi Kaydet</button>
+
+            <hr class="settings-divider">
+
+            <div class="form-group">
+                <label><i class="fa-solid fa-key"></i> Yeni Giriş Şifresi</label>
+                <input type="password" id="newPassInput" class="form-control" placeholder="Yeni Şifreniz">
+                <button class="btn-primary" style="margin-top: 10px; background: var(--blue-color); color: white;" onclick="saveNewPassword()"><i class="fa-solid fa-floppy-disk"></i> Şifreyi Kaydet</button>
+            </div>
         </div>
     </div>
 
@@ -578,6 +612,7 @@
         let kasaRecords = [];
         let activeCustomer = null;
         let currentPassword = localStorage.getItem('celebi_cari_pass') || 'çelebi166';
+        let savedLogoUrl = localStorage.getItem('celebi_ekstre_logo_url') || '';
 
         try {
             const localKasa = localStorage.getItem('celebi_local_kasa');
@@ -650,8 +685,31 @@
         }
 
         function openPassModal() {
+            document.getElementById('logoUrlInput').value = savedLogoUrl || '';
             document.getElementById('newPassInput').value = '';
             document.getElementById('passModal').style.display = 'flex';
+        }
+
+        function saveLogoUrl() {
+            const rawUrl = document.getElementById('logoUrlInput').value.trim();
+            if (!rawUrl) {
+                alert('Lütfen bir logo URL\'si yapıştırın.');
+                return;
+            }
+            if (!/^https?:\/\//i.test(rawUrl)) {
+                alert('Logo URL\'si https:// veya http:// ile başlamalıdır.');
+                return;
+            }
+            savedLogoUrl = rawUrl;
+            localStorage.setItem('celebi_ekstre_logo_url', savedLogoUrl);
+            alert('Logo URL\'si kaydedildi! Artık ekstre belgelerinde kullanılacak.');
+        }
+
+        function clearLogoUrl() {
+            savedLogoUrl = '';
+            localStorage.removeItem('celebi_ekstre_logo_url');
+            document.getElementById('logoUrlInput').value = '';
+            alert('Özel logo temizlendi; varsayılan simge kullanılacak.');
         }
 
         function saveNewPassword() {
@@ -1222,6 +1280,19 @@
             const todayStr = new Date().toLocaleDateString('tr-TR');
             const docNo = 'CLB-' + new Date().getFullYear() + '-' + String(custTx.length + 1).padStart(3, '0');
 
+            const fallbackLogoHtml = `<div class="logo-box" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="32" cy="32" r="28" fill="#1e1b4b" stroke="#f59e0b" stroke-width="4"/>
+                  <circle cx="32" cy="32" r="17" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="6 4"/>
+                  <circle cx="32" cy="32" r="7" fill="#f59e0b"/>
+                </svg>
+              </div>`;
+
+            const safeLogoUrl = (savedLogoUrl && /^https?:\/\//i.test(savedLogoUrl)) ? savedLogoUrl : '';
+            const logoBlockHtml = safeLogoUrl
+                ? `<img src="${escapeHtml(safeLogoUrl)}" alt="Çelebi Oto Lastik Logo" class="logo-img" onerror="this.outerHTML = decodeURIComponent('${encodeURIComponent(fallbackLogoHtml)}')">`
+                : fallbackLogoHtml;
+
             const docHtml = `<!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -1232,160 +1303,248 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    background: #f1f5f9;
+    background: #eef2f6;
     color: #0f172a;
-    padding: 16px;
-    line-height: 1.45;
-    font-size: 16px;
+    padding: 14px;
+    line-height: 1.4;
+    font-size: 14px;
   }
   .sheet {
-    max-width: 780px;
+    max-width: 820px;
     margin: 0 auto;
     background: #ffffff;
     border: 2px solid #1e1b4b;
     border-radius: 12px;
-    padding: 20px;
+    padding: 18px;
   }
-  .top-box {
-    border-bottom: 2px solid #1e1b4b;
-    padding-bottom: 14px;
-    margin-bottom: 16px;
+  .top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    border-bottom: 3px solid #f59e0b;
+    margin-bottom: 14px;
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .logo-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1.5px solid #f59e0b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-img {
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 3px;
+    border: 1.5px solid #f59e0b;
+    flex-shrink: 0;
   }
   .badge {
     display: inline-block;
-    background: #fef3c7;
-    color: #92400e;
-    font-size: 12px;
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 6px;
-    margin-bottom: 6px;
+    background: #f59e0b;
+    color: #0f172a;
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
   }
   h1 {
-    font-size: 24px;
+    font-size: 19px;
     font-weight: 900;
-    color: #1e1b4b;
+    color: #ffffff;
+    line-height: 1.2;
   }
   .slogan {
-    font-size: 14px;
-    font-weight: 700;
-    color: #d97706;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fbbf24;
     font-style: italic;
     margin-top: 2px;
   }
-  .meta {
-    margin-top: 10px;
-    font-size: 14px;
-    color: #334155;
+  .meta-right {
+    text-align: right;
+    font-size: 12px;
+    color: #e2e8f0;
+    line-height: 1.5;
+    flex-shrink: 0;
+  }
+  .meta-right b {
+    color: #fbbf24;
   }
   .cust-box {
     background: #f8fafc;
     border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 14px;
-    margin-bottom: 16px;
+    border-left: 4px solid #1e1b4b;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
   }
   .cust-label {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
     color: #64748b;
     text-transform: uppercase;
   }
   .cust-name {
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 900;
     color: #0f172a;
     margin-top: 2px;
   }
   .cust-phone {
-    font-size: 15px;
-    color: #334155;
-    margin-top: 4px;
+    font-size: 13px;
+    color: #475569;
+    margin-top: 2px;
   }
-  .summary-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 18px;
+  .cust-count {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1e1b4b;
+    background: #e2e8f0;
+    padding: 6px 10px;
+    border-radius: 6px;
   }
-  .sum-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 14px;
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .sum-card {
+    padding: 11px 12px;
     border-radius: 8px;
-    font-size: 16px;
+    text-align: center;
+  }
+  .sum-title {
+    font-size: 11px;
     font-weight: 800;
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
+  }
+  .sum-val {
+    font-size: 15.5px;
+    font-weight: 900;
+    white-space: nowrap;
   }
   .sum-borc { background: #ecfdf5; border: 1px solid #10b981; color: #047857; }
   .sum-odeme { background: #fef2f2; border: 1px solid #ef4444; color: #b91c1c; }
   .sum-bakiye { background: #fffbeb; border: 1px solid #f59e0b; color: #b45309; }
   .sec-title {
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 900;
     color: #1e1b4b;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1.5px solid #e2e8f0;
   }
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 14px;
+    font-size: 13px;
   }
   th {
     background: #1e1b4b;
     color: #ffffff;
-    padding: 10px 8px;
+    padding: 9px 7px;
     text-align: left;
     border: 1px solid #1e1b4b;
+    font-size: 12.5px;
   }
   td {
-    padding: 10px 8px;
+    padding: 8px 7px;
     border: 1px solid #cbd5e1;
     vertical-align: top;
   }
   tr:nth-child(even) td { background: #f8fafc; }
-  td.num { text-align: center; font-weight: 700; width: 36px; }
+  td.num { text-align: center; font-weight: 700; width: 34px; }
   td.money, th.money { text-align: right; white-space: nowrap; font-weight: 800; }
   .foot {
-    margin-top: 16px;
-    padding-top: 12px;
+    margin-top: 14px;
+    padding-top: 10px;
     border-top: 1px solid #cbd5e1;
-    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
     color: #64748b;
+  }
+  @media (max-width: 560px) {
+    body { padding: 8px; }
+    .sheet { padding: 12px; }
+    .top-header { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px; }
+    .meta-right { text-align: left; }
+    .summary-grid { grid-template-columns: 1fr; gap: 8px; }
+    .sum-card { display: flex; justify-content: space-between; align-items: center; text-align: left; }
+    .sum-title { margin-bottom: 0; }
+    table { font-size: 12px; }
+    th, td { padding: 7px 5px; }
   }
 </style>
 </head>
 <body>
   <div class="sheet">
-    <div class="top-box">
-      <div class="badge">CARİ HESAP EKSTRE BELGESİ</div>
-      <h1>ÇELEBİ OTO LASTİK</h1>
-      <div class="slogan">"Yolunuzda Güven, Lastiğinizde Kalite"</div>
-      <div class="meta">
-        <b>Belge No:</b> ${escapeHtml(docNo)} &nbsp;|&nbsp;
-        <b>Tarih:</b> ${escapeHtml(todayStr)} &nbsp;|&nbsp;
-        <b>Hareket:</b> ${custTx.length} adet
+    <div class="top-header">
+      <div class="brand-left">
+        ${logoBlockHtml}
+        <div>
+          <div class="badge">CARİ HESAP EKSTRESİ</div>
+          <h1>ÇELEBİ OTO LASTİK</h1>
+          <div class="slogan">"Yolunuzda Güven, Lastiğinizde Kalite"</div>
+        </div>
+      </div>
+      <div class="meta-right">
+        <div><b>Belge No:</b> ${escapeHtml(docNo)}</div>
+        <div><b>Tarih:</b> ${escapeHtml(todayStr)}</div>
+        <div><b>Hareket:</b> ${custTx.length} adet</div>
       </div>
     </div>
 
     <div class="cust-box">
-      <div class="cust-label">Sayın Müşteri / Firma</div>
-      <div class="cust-name">${escapeHtml(activeCustomer.name)}</div>
-      <div class="cust-phone">Telefon: ${escapeHtml(activeCustomer.phone || 'Belirtilmedi')}</div>
+      <div>
+        <div class="cust-label">Sayın Müşteri / Firma</div>
+        <div class="cust-name">${escapeHtml(activeCustomer.name)}</div>
+        <div class="cust-phone">Telefon: ${escapeHtml(activeCustomer.phone || 'Belirtilmedi')}</div>
+      </div>
+      <div class="cust-count">Toplam ${custTx.length} Hareket</div>
     </div>
 
-    <div class="summary-list">
-      <div class="sum-row sum-borc">
-        <span>TOPLAM BORÇ / ALACAK</span>
-        <span>${escapeHtml(formatCurrency(toplamBorc))}</span>
+    <div class="summary-grid">
+      <div class="sum-card sum-borc">
+        <div class="sum-title">TOPLAM BORÇ / ALACAK</div>
+        <div class="sum-val">${escapeHtml(formatCurrency(toplamBorc))}</div>
       </div>
-      <div class="sum-row sum-odeme">
-        <span>TOPLAM ÖDEME</span>
-        <span>${escapeHtml(formatCurrency(toplamOdeme))}</span>
+      <div class="sum-card sum-odeme">
+        <div class="sum-title">TOPLAM ÖDEME</div>
+        <div class="sum-val">${escapeHtml(formatCurrency(toplamOdeme))}</div>
       </div>
-      <div class="sum-row sum-bakiye">
-        <span>GÜNCEL NET BAKİYE</span>
-        <span>${escapeHtml(formatCurrency(bakiye))}</span>
+      <div class="sum-card sum-bakiye">
+        <div class="sum-title">GÜNCEL NET BAKİYE</div>
+        <div class="sum-val">${escapeHtml(formatCurrency(bakiye))}</div>
       </div>
     </div>
 
@@ -1407,7 +1566,8 @@
     </table>
 
     <div class="foot">
-      Çelebi Oto Lastik Cari Hesap Sistemi — Tek Akış Ekstre Belgesi
+      <span>Çelebi Oto Lastik Cari Hesap Sistemi</span>
+      <span>Bilgi Amaçlı Hesap Ekstresidir</span>
     </div>
   </div>
 </body>
