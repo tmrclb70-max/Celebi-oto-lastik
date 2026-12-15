@@ -204,7 +204,7 @@
         .btn-sm-icon:hover { border-color: var(--accent-yellow); color: var(--accent-yellow); background: rgba(245, 158, 11, 0.15); }
         .btn-sm-del:hover { border-color: var(--danger-color); color: var(--danger-color); background: rgba(239, 68, 68, 0.15); }
 
-        /* TEK SAYFA BELGE / WHATSAPP PAYLAŞIM BUTONU */
+        /* BELGE / WHATSAPP PAYLAŞIM BUTONU */
         .btn-pdf-big { 
             width: 100%; 
             background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); 
@@ -424,9 +424,9 @@
             </div>
             <p id="detCustPhone" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;"></p>
 
-            <!-- TEK SAYFA EKSTRE / WHATSAPP BELGE BUTONU -->
+            <!-- EKSTRE BELGE / WHATSAPP PAYLAŞIM BUTONU -->
             <button class="btn-pdf-big" onclick="generateCustomerPDF()">
-                <i class="fa-solid fa-file-lines"></i> TEK SAYFA EKSTRE OLUŞTUR / WHATSAPP'TAN GÖNDER
+                <i class="fa-solid fa-file-lines"></i> EKSTRE BELGESİ OLUŞTUR / WHATSAPP'TAN GÖNDER
             </button>
 
             <div class="summary-grid" style="grid-template-columns: 1fr 1fr 1fr; gap: 6px;">
@@ -1162,23 +1162,12 @@
             document.getElementById('vadeModal').style.display = 'flex';
         }
 
-        function wrapCanvasText(ctx, text, maxWidth) {
-            const words = String(text || '').split(/\s+/).filter(Boolean);
-            if (words.length === 0) return [''];
-            const lines = [];
-            let current = words[0];
-
-            for (let i = 1; i < words.length; i++) {
-                const candidate = current + ' ' + words[i];
-                if (ctx.measureText(candidate).width <= maxWidth) {
-                    current = candidate;
-                } else {
-                    lines.push(current);
-                    current = words[i];
-                }
-            }
-            lines.push(current);
-            return lines;
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
         }
 
         async function generateCustomerPDF() {
@@ -1188,7 +1177,9 @@
             custTx.sort((a, b) => new Date(a.date) - new Date(b.date));
 
             let bakiye = 0, toplamBorc = 0, toplamOdeme = 0;
-            const preparedRows = custTx.map((t, index) => {
+            let rowsHtml = '';
+
+            custTx.forEach((t, index) => {
                 let sign = '+';
                 let typeLabel = '';
                 const amt = Number(t.amount) || 0;
@@ -1215,320 +1206,212 @@
                     typeLabel = 'Bizim Ödememiz';
                 }
 
-                return {
-                    no: String(index + 1),
-                    date: t.date || '-',
-                    desc: t.desc || '-',
-                    typeText: `${typeLabel}${t.paymentMethod ? ' (' + t.paymentMethod + ')' : ''}`,
-                    amountText: `${sign}${formatCurrency(amt)}`,
-                    amountPositive: sign === '+',
-                    balanceText: formatCurrency(bakiye)
-                };
+                const amountColor = sign === '+' ? '#15803d' : '#b91c1c';
+                rowsHtml += `
+                    <tr>
+                        <td class="num">${index + 1}</td>
+                        <td>${escapeHtml(t.date || '-')}</td>
+                        <td class="desc"><b>${escapeHtml(t.desc || '-')}</b></td>
+                        <td>${escapeHtml(typeLabel)}${t.paymentMethod ? ' (' + escapeHtml(t.paymentMethod) + ')' : ''}</td>
+                        <td class="money" style="color:${amountColor};">${sign}${escapeHtml(formatCurrency(amt))}</td>
+                        <td class="money">${escapeHtml(formatCurrency(bakiye))}</td>
+                    </tr>
+                `;
             });
 
             const todayStr = new Date().toLocaleDateString('tr-TR');
             const docNo = 'CLB-' + new Date().getFullYear() + '-' + String(custTx.length + 1).padStart(3, '0');
 
-            const width = 900;
-            const padX = 36;
-            const contentW = width - padX * 2;
-            const lineHeight = 20;
-            const rowPadY = 12;
+            const docHtml = `<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çelebi Oto Lastik - ${escapeHtml(activeCustomer.name)} Ekstre</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 16px;
+    line-height: 1.45;
+    font-size: 16px;
+  }
+  .sheet {
+    max-width: 780px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 2px solid #1e1b4b;
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .top-box {
+    border-bottom: 2px solid #1e1b4b;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-size: 24px;
+    font-weight: 900;
+    color: #1e1b4b;
+  }
+  .slogan {
+    font-size: 14px;
+    font-weight: 700;
+    color: #d97706;
+    font-style: italic;
+    margin-top: 2px;
+  }
+  .meta {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #334155;
+  }
+  .cust-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+  .cust-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: #64748b;
+    text-transform: uppercase;
+  }
+  .cust-name {
+    font-size: 20px;
+    font-weight: 900;
+    color: #0f172a;
+    margin-top: 2px;
+  }
+  .cust-phone {
+    font-size: 15px;
+    color: #334155;
+    margin-top: 4px;
+  }
+  .summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .sum-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .sum-borc { background: #ecfdf5; border: 1px solid #10b981; color: #047857; }
+  .sum-odeme { background: #fef2f2; border: 1px solid #ef4444; color: #b91c1c; }
+  .sum-bakiye { background: #fffbeb; border: 1px solid #f59e0b; color: #b45309; }
+  .sec-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #1e1b4b;
+    margin-bottom: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th {
+    background: #1e1b4b;
+    color: #ffffff;
+    padding: 10px 8px;
+    text-align: left;
+    border: 1px solid #1e1b4b;
+  }
+  td {
+    padding: 10px 8px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  td.num { text-align: center; font-weight: 700; width: 36px; }
+  td.money, th.money { text-align: right; white-space: nowrap; font-weight: 800; }
+  .foot {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #cbd5e1;
+    font-size: 13px;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="top-box">
+      <div class="badge">CARİ HESAP EKSTRE BELGESİ</div>
+      <h1>ÇELEBİ OTO LASTİK</h1>
+      <div class="slogan">"Yolunuzda Güven, Lastiğinizde Kalite"</div>
+      <div class="meta">
+        <b>Belge No:</b> ${escapeHtml(docNo)} &nbsp;|&nbsp;
+        <b>Tarih:</b> ${escapeHtml(todayStr)} &nbsp;|&nbsp;
+        <b>Hareket:</b> ${custTx.length} adet
+      </div>
+    </div>
 
-            const measureCanvas = document.createElement('canvas');
-            const mCtx = measureCanvas.getContext('2d');
+    <div class="cust-box">
+      <div class="cust-label">Sayın Müşteri / Firma</div>
+      <div class="cust-name">${escapeHtml(activeCustomer.name)}</div>
+      <div class="cust-phone">Telefon: ${escapeHtml(activeCustomer.phone || 'Belirtilmedi')}</div>
+    </div>
 
-            const colWidths = {
-                no: 46,
-                date: 126,
-                desc: 256,
-                type: 162,
-                amount: 108,
-                balance: 110
-            };
+    <div class="summary-list">
+      <div class="sum-row sum-borc">
+        <span>TOPLAM BORÇ / ALACAK</span>
+        <span>${escapeHtml(formatCurrency(toplamBorc))}</span>
+      </div>
+      <div class="sum-row sum-odeme">
+        <span>TOPLAM ÖDEME</span>
+        <span>${escapeHtml(formatCurrency(toplamOdeme))}</span>
+      </div>
+      <div class="sum-row sum-bakiye">
+        <span>GÜNCEL NET BAKİYE</span>
+        <span>${escapeHtml(formatCurrency(bakiye))}</span>
+      </div>
+    </div>
 
-            const computedRows = preparedRows.map((r) => {
-                mCtx.font = 'bold 14px Arial, sans-serif';
-                const descLines = wrapCanvasText(mCtx, r.desc, colWidths.desc - 16);
+    <div class="sec-title">HESAP HAREKETLERİ DÖKÜMÜ</div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Tarih</th>
+          <th>Açıklama</th>
+          <th>Tür</th>
+          <th class="money">Tutar</th>
+          <th class="money">Bakiye</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rowsHtml || '<tr><td colspan="6" style="text-align:center;">Kayıtlı hareket yok.</td></tr>'}
+      </tbody>
+    </table>
 
-                mCtx.font = '13px Arial, sans-serif';
-                const typeLines = wrapCanvasText(mCtx, r.typeText, colWidths.type - 16);
-                const dateLines = wrapCanvasText(mCtx, r.date, colWidths.date - 14);
-
-                const maxLines = Math.max(descLines.length, typeLines.length, dateLines.length, 1);
-                const rowH = maxLines * lineHeight + rowPadY * 2;
-                return { ...r, descLines, typeLines, dateLines, rowH };
-            });
-
-            const rowsTotalH = computedRows.length > 0
-                ? computedRows.reduce((sum, item) => sum + item.rowH, 0)
-                : 54;
-
-            const totalHeight = 36 + 112 + 86 + 104 + 34 + 42 + rowsTotalH + 54 + 36;
-
-            const canvas = document.createElement('canvas');
-            canvas.width = width * 2;
-            canvas.height = totalHeight * 2;
-            const ctx = canvas.getContext('2d');
-            ctx.scale(2, 2);
-
-            // Arka plan
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, width, totalHeight);
-
-            let y = 32;
-
-            // Üst E-Arşiv / Fatura Başlık Kutusu
-            ctx.fillStyle = '#f8fafc';
-            ctx.strokeStyle = '#1e1b4b';
-            ctx.lineWidth = 2.5;
-            ctx.fillRect(padX, y, contentW, 108);
-            ctx.strokeRect(padX, y, contentW, 108);
-
-            ctx.fillStyle = '#fef3c7';
-            ctx.fillRect(padX + 16, y + 12, 215, 22);
-            ctx.fillStyle = '#92400e';
-            ctx.font = 'bold 11px Arial, sans-serif';
-            ctx.fillText('E-ARŞİV / CARİ HESAP EKSTRESİ', padX + 24, y + 27);
-
-            ctx.fillStyle = '#1e1b4b';
-            ctx.font = 'bold 24px Arial, sans-serif';
-            ctx.fillText('ÇELEBİ OTO LASTİK', padX + 16, y + 60);
-
-            ctx.fillStyle = '#d97706';
-            ctx.font = 'italic bold 13px Arial, sans-serif';
-            ctx.fillText('"Yolunuzda Güven, Lastiğinizde Kalite"', padX + 16, y + 86);
-
-            ctx.textAlign = 'right';
-            ctx.fillStyle = '#1e293b';
-            ctx.font = 'bold 13px Arial, sans-serif';
-            ctx.fillText(`Belge No: ${docNo}`, padX + contentW - 16, y + 32);
-            ctx.font = '13px Arial, sans-serif';
-            ctx.fillText(`Düzenleme Tarihi: ${todayStr}`, padX + contentW - 16, y + 56);
-            ctx.fillText(`Sayfa Düzeni: Tek Sayfa Ekstre`, padX + contentW - 16, y + 80);
-            ctx.textAlign = 'left';
-
-            y += 122;
-
-            // Müşteri Kutusu
-            ctx.fillStyle = '#f8fafc';
-            ctx.strokeStyle = '#cbd5e1';
-            ctx.lineWidth = 1.5;
-            ctx.fillRect(padX, y, contentW, 78);
-            ctx.strokeRect(padX, y, contentW, 78);
-
-            ctx.fillStyle = '#64748b';
-            ctx.font = 'bold 11px Arial, sans-serif';
-            ctx.fillText('SAYIN MÜŞTERİ / FİRMA', padX + 16, y + 20);
-
-            ctx.fillStyle = '#0f172a';
-            ctx.font = 'bold 18px Arial, sans-serif';
-            ctx.fillText(activeCustomer.name || '-', padX + 16, y + 44);
-
-            ctx.fillStyle = '#475569';
-            ctx.font = '13px Arial, sans-serif';
-            ctx.fillText(`Telefon: ${activeCustomer.phone || 'Belirtilmedi'}`, padX + 16, y + 66);
-
-            ctx.textAlign = 'right';
-            ctx.fillStyle = '#334155';
-            ctx.font = 'bold 13px Arial, sans-serif';
-            ctx.fillText(`Toplam Hareket: ${custTx.length} adet`, padX + contentW - 16, y + 44);
-            ctx.textAlign = 'left';
-
-            y += 92;
-
-            // Özet Kutuları
-            const cardGap = 12;
-            const cardW = (contentW - cardGap * 2) / 3;
-            const cards = [
-                {
-                    label: 'TOPLAM BORÇ / ALACAK',
-                    val: formatCurrency(toplamBorc),
-                    bg: '#ecfdf5',
-                    border: '#10b981',
-                    color: '#047857'
-                },
-                {
-                    label: 'TOPLAM ÖDEME',
-                    val: formatCurrency(toplamOdeme),
-                    bg: '#fef2f2',
-                    border: '#ef4444',
-                    color: '#b91c1c'
-                },
-                {
-                    label: 'GÜNCEL NET BAKİYE',
-                    val: formatCurrency(bakiye),
-                    bg: '#fffbeb',
-                    border: '#f59e0b',
-                    color: '#b45309'
-                }
-            ];
-
-            cards.forEach((c, idx) => {
-                const cx = padX + idx * (cardW + cardGap);
-                ctx.fillStyle = c.bg;
-                ctx.strokeStyle = c.border;
-                ctx.lineWidth = 1.5;
-                ctx.fillRect(cx, y, cardW, 74);
-                ctx.strokeRect(cx, y, cardW, 74);
-
-                ctx.textAlign = 'center';
-                ctx.fillStyle = c.color;
-                ctx.font = 'bold 11px Arial, sans-serif';
-                ctx.fillText(c.label, cx + cardW / 2, y + 24);
-
-                ctx.font = 'bold 19px Arial, sans-serif';
-                ctx.fillText(c.val, cx + cardW / 2, y + 53);
-                ctx.textAlign = 'left';
-            });
-
-            y += 92;
-
-            // Hareketler Başlığı
-            ctx.fillStyle = '#1e1b4b';
-            ctx.font = 'bold 15px Arial, sans-serif';
-            ctx.fillText('HESAP HAREKETLERİ DÖKÜMÜ', padX, y);
-            y += 14;
-
-            // Tablo Başlığı
-            const headerH = 40;
-            ctx.fillStyle = '#1e1b4b';
-            ctx.fillRect(padX, y, contentW, headerH);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 13px Arial, sans-serif';
-
-            let colX = padX;
-            ctx.textAlign = 'center';
-            ctx.fillText('#', colX + colWidths.no / 2, y + 25);
-            colX += colWidths.no;
-
-            ctx.textAlign = 'left';
-            ctx.fillText('Tarih', colX + 8, y + 25);
-            colX += colWidths.date;
-
-            ctx.fillText('Açıklama / Yapılan İş', colX + 8, y + 25);
-            colX += colWidths.desc;
-
-            ctx.fillText('İşlem Türü', colX + 8, y + 25);
-            colX += colWidths.type;
-
-            ctx.textAlign = 'right';
-            ctx.fillText('Tutar', colX + colWidths.amount - 8, y + 25);
-            colX += colWidths.amount;
-
-            ctx.fillText('Bakiye', colX + colWidths.balance - 8, y + 25);
-            ctx.textAlign = 'left';
-
-            y += headerH;
-
-            // Tablo Satırları
-            if (computedRows.length === 0) {
-                ctx.fillStyle = '#ffffff';
-                ctx.strokeStyle = '#cbd5e1';
-                ctx.lineWidth = 1;
-                ctx.fillRect(padX, y, contentW, 54);
-                ctx.strokeRect(padX, y, contentW, 54);
-
-                ctx.textAlign = 'center';
-                ctx.fillStyle = '#64748b';
-                ctx.font = '14px Arial, sans-serif';
-                ctx.fillText('Kayıtlı hareket bulunmuyor.', padX + contentW / 2, y + 32);
-                ctx.textAlign = 'left';
-                y += 54;
-            } else {
-                computedRows.forEach((item, idx) => {
-                    ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
-                    ctx.fillRect(padX, y, contentW, item.rowH);
-
-                    ctx.strokeStyle = '#cbd5e1';
-                    ctx.lineWidth = 1;
-                    ctx.strokeRect(padX, y, contentW, item.rowH);
-
-                    let rx = padX;
-                    const cellCols = [
-                        colWidths.no,
-                        colWidths.date,
-                        colWidths.desc,
-                        colWidths.type,
-                        colWidths.amount,
-                        colWidths.balance
-                    ];
-                    for (let i = 1; i < cellCols.length; i++) {
-                        rx += cellCols[i - 1];
-                        ctx.beginPath();
-                        ctx.moveTo(rx, y);
-                        ctx.lineTo(rx, y + item.rowH);
-                        ctx.stroke();
-                    }
-
-                    let xCursor = padX;
-
-                    // #
-                    ctx.textAlign = 'center';
-                    ctx.fillStyle = '#334155';
-                    ctx.font = 'bold 13px Arial, sans-serif';
-                    ctx.fillText(item.no, xCursor + colWidths.no / 2, y + rowPadY + 14);
-                    xCursor += colWidths.no;
-
-                    // Tarih
-                    ctx.textAlign = 'left';
-                    ctx.fillStyle = '#334155';
-                    ctx.font = '13px Arial, sans-serif';
-                    item.dateLines.forEach((line, lIdx) => {
-                        ctx.fillText(line, xCursor + 7, y + rowPadY + 14 + lIdx * lineHeight);
-                    });
-                    xCursor += colWidths.date;
-
-                    // Açıklama
-                    ctx.fillStyle = '#0f172a';
-                    ctx.font = 'bold 14px Arial, sans-serif';
-                    item.descLines.forEach((line, lIdx) => {
-                        ctx.fillText(line, xCursor + 8, y + rowPadY + 14 + lIdx * lineHeight);
-                    });
-                    xCursor += colWidths.desc;
-
-                    // İşlem Türü
-                    ctx.fillStyle = '#334155';
-                    ctx.font = '13px Arial, sans-serif';
-                    item.typeLines.forEach((line, lIdx) => {
-                        ctx.fillText(line, xCursor + 8, y + rowPadY + 14 + lIdx * lineHeight);
-                    });
-                    xCursor += colWidths.type;
-
-                    // Tutar
-                    ctx.textAlign = 'right';
-                    ctx.fillStyle = item.amountPositive ? '#16a34a' : '#dc2626';
-                    ctx.font = 'bold 14px Arial, sans-serif';
-                    ctx.fillText(item.amountText, xCursor + colWidths.amount - 8, y + rowPadY + 14);
-                    xCursor += colWidths.amount;
-
-                    // Bakiye
-                    ctx.fillStyle = '#0f172a';
-                    ctx.font = 'bold 14px Arial, sans-serif';
-                    ctx.fillText(item.balanceText, xCursor + colWidths.balance - 8, y + rowPadY + 14);
-                    ctx.textAlign = 'left';
-
-                    y += item.rowH;
-                });
-            }
-
-            // Alt Bilgi
-            y += 18;
-            ctx.strokeStyle = '#cbd5e1';
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(padX, y);
-            ctx.lineTo(padX + contentW, y);
-            ctx.stroke();
-
-            ctx.fillStyle = '#64748b';
-            ctx.font = '12px Arial, sans-serif';
-            ctx.fillText('Çelebi Oto Lastik Cari Hesap Sistemi — Tek Sayfa Ekstre Belgesi', padX, y + 22);
-
-            ctx.textAlign = 'right';
-            ctx.fillText('Bilgi Amaçlı Hesap Ekstresidir', padX + contentW, y + 22);
-            ctx.textAlign = 'left';
+    <div class="foot">
+      Çelebi Oto Lastik Cari Hesap Sistemi — Tek Akış Ekstre Belgesi
+    </div>
+  </div>
+</body>
+</html>`;
 
             const cleanName = activeCustomer.name
                 .replace(/[çÇ]/g, 'c')
@@ -1539,15 +1422,9 @@
                 .replace(/[üÜ]/g, 'u')
                 .replace(/[^a-zA-Z0-9_-]+/g, '_');
 
-            const fileName = `Celebi_Oto_Lastik_${cleanName}_Ekstre.png`;
-
-            const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png', 1.0));
-            if (!blob) {
-                alert('Belge oluşturulurken bir sorun oluştu, lütfen tekrar deneyin.');
-                return;
-            }
-
-            const docFile = new File([blob], fileName, { type: 'image/png' });
+            const fileName = `Celebi_Oto_Lastik_${cleanName}_Ekstre.html`;
+            const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+            const docFile = new File([blob], fileName, { type: 'text/html' });
 
             try {
                 if (navigator.share && navigator.canShare && navigator.canShare({ files: [docFile] })) {
@@ -1564,7 +1441,7 @@
                     a.click();
                     document.body.removeChild(a);
                     setTimeout(() => URL.revokeObjectURL(url), 4000);
-                    alert('Tek sayfa ekstre belgesi indirildi. WhatsApp\'ta "+" -> "Belge" veya "Fotoğraflar" ile gönderebilirsiniz.');
+                    alert('Ekstre belgesi indirildi. WhatsApp\'ta "+" -> "Belge" seçerek gönderebilirsiniz.');
                 }
             } catch (err) {
                 if (err && err.name === 'AbortError') {
