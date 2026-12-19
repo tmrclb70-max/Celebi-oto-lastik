@@ -80,7 +80,7 @@
         .header-container { max-width: 1300px; margin: 0 auto; padding: 0 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
         .header-title { display: flex; flex-direction: column; gap: 4px; }
         .header-brand-row { display: flex; align-items: center; gap: 10px; }
-        .header-logo-img { max-height: 46px; max-width: 220px; object-fit: contain; background: #ffffff; padding: 3px 6px; border-radius: 6px; }
+        .header-logo-img { max-height: 54px; max-width: 240px; object-fit: contain; background: transparent; padding: 0; border-radius: 0; display: block; }
         .header-title h1 { font-size: 1.6rem; font-weight: 900; color: #ffffff; letter-spacing: 1px; text-transform: uppercase; }
         .header-title p { font-size: 0.85rem; color: var(--accent-yellow); font-style: italic; font-weight: 600; }
 
@@ -133,11 +133,11 @@
         .btn-secondary-outline:hover { border-color: var(--accent-yellow); color: var(--accent-yellow); }
 
         .logo-preview-box {
-            margin-top: 10px; padding: 10px; border-radius: 8px; border: 1px dashed var(--card-border);
-            background: #0b0f19; display: flex; align-items: center; gap: 12px;
+            margin-top: 8px; padding: 8px 10px; border-radius: 8px; border: 1px dashed var(--card-border);
+            background: #0b0f19; display: flex; align-items: center; gap: 10px;
         }
-        .logo-preview-box img { width: 58px; height: 58px; object-fit: contain; background: #ffffff; border-radius: 6px; padding: 3px; }
-        .logo-preview-text { font-size: 0.78rem; color: var(--text-muted); }
+        .logo-preview-box img { width: 52px; height: 52px; object-fit: contain; background: transparent; border-radius: 6px; }
+        .logo-preview-text { font-size: 0.75rem; color: var(--text-muted); }
 
         /* SEKMELER VE KARTLAR */
         .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px; }
@@ -299,7 +299,7 @@
     <!-- ANA PORTAL ALANI -->
     <div id="portalSection" class="main-container hidden">
 
-        <!-- SEKMELER (GELİR/GİDER KALDIRILDI) -->
+        <!-- SEKMELER -->
         <div class="tab-buttons">
             <button class="tab-btn active" id="tabCariBtn" onclick="switchTab('cari')"><i class="fa-solid fa-users"></i> Müşteri Cari</button>
             <button class="tab-btn" id="tabAnalizBtn" onclick="switchTab('analiz')"><i class="fa-solid fa-chart-line"></i> Analiz & Kar/Zarar</button>
@@ -499,25 +499,46 @@
         </div>
     </div>
 
-    <!-- AYARLAR MODAL (DOSYADAN LOGO SEÇ + ŞİFRE) -->
+    <!-- AYARLAR MODAL (HEADER LOGO DOSYA + EKSTRE LOGO DOSYA + GİRİŞ ARKA PLAN URL) -->
     <div id="passModal" class="modal">
-        <div class="modal-content" style="max-width: 480px;">
+        <div class="modal-content" style="max-width: 500px;">
             <div class="modal-header">
                 <h3><i class="fa-solid fa-gear"></i> Ayarlar</h3>
                 <span class="close-btn" onclick="closeModal('passModal')">&times;</span>
             </div>
 
             <div class="form-group">
-                <label><i class="fa-solid fa-folder-open"></i> Bilgisayardan Logo / Görsel Seç (Üst Köşe & Ekstre)</label>
-                <input type="file" id="logoFileInput" class="form-control" accept="image/*" onchange="handleLogoFileSelect(event)">
-                <div class="settings-help">
-                    Seçtiğin görsel sol üstteki başlık yerinde ve ekstre belgesinde görünür; altındaki slogan korunur.
+                <label><i class="fa-solid fa-folder-open"></i> Üst Header Logosu (Bilgisayardan Seç)</label>
+                <input type="file" id="headerLogoFileInput" class="form-control" accept="image/*" onchange="handleHeaderLogoFileSelect(event)">
+                <div class="settings-help">Sol üstteki başlık yerine şeffaf olarak konur; altındaki slogan durur.</div>
+                <div id="headerLogoPreviewBox" class="logo-preview-box hidden">
+                    <img id="headerLogoPreviewImg" src="" alt="Header Logo Önizleme">
+                    <div class="logo-preview-text">Header logo seçildi.</div>
                 </div>
-                <div id="logoPreviewBox" class="logo-preview-box hidden">
-                    <img id="logoPreviewImg" src="" alt="Seçilen Logo">
-                    <div id="logoPreviewStatus" class="logo-preview-text">Özel logo seçildi.</div>
+                <button type="button" class="btn-secondary-outline" onclick="clearHeaderLogo()"><i class="fa-solid fa-trash"></i> Header Logoyu Kaldır</button>
+            </div>
+
+            <hr class="settings-divider">
+
+            <div class="form-group">
+                <label><i class="fa-solid fa-file-invoice"></i> Ekstre Belgesi Logosu (Bilgisayardan Seç)</label>
+                <input type="file" id="ekstreLogoFileInput" class="form-control" accept="image/*" onchange="handleEkstreLogoFileSelect(event)">
+                <div class="settings-help">Yalnızca oluşturulan ekstre belgesinin içine gömülür.</div>
+                <div id="ekstreLogoPreviewBox" class="logo-preview-box hidden">
+                    <img id="ekstreLogoPreviewImg" src="" alt="Ekstre Logo Önizleme">
+                    <div class="logo-preview-text">Ekstre logo seçildi.</div>
                 </div>
-                <button class="btn-secondary-outline" onclick="clearLogoData()"><i class="fa-solid fa-trash"></i> Logoyu Kaldır (Varsayılan Başlık)</button>
+                <button type="button" class="btn-secondary-outline" onclick="clearEkstreLogo()"><i class="fa-solid fa-trash"></i> Ekstre Logoyu Kaldır</button>
+            </div>
+
+            <hr class="settings-divider">
+
+            <div class="form-group">
+                <label><i class="fa-solid fa-panorama"></i> Giriş Ekranı Arka Plan Görseli (URL)</label>
+                <input type="url" id="loginBgUrlInput" class="form-control" placeholder="https://.../arkaplan.jpg">
+                <div class="settings-help">Sadece giriş ekranının arka planını değiştirir.</div>
+                <button type="button" class="btn-primary" style="margin-top: 10px; background: var(--success-color); color: white;" onclick="saveLoginBgUrl()"><i class="fa-solid fa-check"></i> Giriş Arka Plan URL Kaydet</button>
+                <button type="button" class="btn-secondary-outline" onclick="resetLoginBgUrl()"><i class="fa-solid fa-rotate-left"></i> Varsayılan Arka Plana Dön</button>
             </div>
 
             <hr class="settings-divider">
@@ -525,7 +546,7 @@
             <div class="form-group">
                 <label><i class="fa-solid fa-key"></i> Yeni Giriş Şifresi</label>
                 <input type="password" id="newPassInput" class="form-control" placeholder="Yeni Şifreniz">
-                <button class="btn-primary" style="margin-top: 10px; background: var(--blue-color); color: white;" onclick="saveNewPassword()"><i class="fa-solid fa-floppy-disk"></i> Şifreyi Kaydet</button>
+                <button type="button" class="btn-primary" style="margin-top: 10px; background: var(--blue-color); color: white;" onclick="saveNewPassword()"><i class="fa-solid fa-floppy-disk"></i> Şifreyi Kaydet</button>
             </div>
         </div>
     </div>
@@ -547,25 +568,50 @@
         let activeCustomer = null;
         let customerViewMode = 'card';
         let currentPassword = localStorage.getItem('celebi_cari_pass') || 'çelebi166';
-        let savedLogoData = '';
+
+        const DEFAULT_LOGIN_BG = 'https://images.unsplash.com/photo-1578844251758-2f71da64c96f?w=1920&auto=format&fit=crop&q=80';
+
+        let savedHeaderLogoData = '';
+        let savedEkstreLogoData = '';
+        let loginBgUrl = DEFAULT_LOGIN_BG;
+
         try {
-            savedLogoData = localStorage.getItem('celebi_ekstre_logo_data') || '';
-        } catch (e) {
-            savedLogoData = '';
+            savedHeaderLogoData = localStorage.getItem('celebi_header_logo_data') || '';
+        } catch (e) { savedHeaderLogoData = ''; }
+
+        try {
+            savedEkstreLogoData = localStorage.getItem('celebi_ekstre_logo_data') || '';
+        } catch (e) { savedEkstreLogoData = ''; }
+
+        try {
+            loginBgUrl = localStorage.getItem('celebi_login_bg_url') || DEFAULT_LOGIN_BG;
+        } catch (e) { loginBgUrl = DEFAULT_LOGIN_BG; }
+
+        function isSafeImageUrl(url) {
+            const val = String(url || '').trim();
+            return /^https?:\/\/.+/i.test(val) || val.startsWith('data:image/');
         }
 
         function applyHeaderLogo() {
             const row = document.getElementById('headerBrandRow');
             if (!row) return;
-            if (savedLogoData && savedLogoData.startsWith('data:image/')) {
-                row.innerHTML = `<img src="${savedLogoData}" alt="Çelebi Oto Lastik" class="header-logo-img">`;
+            if (savedHeaderLogoData && savedHeaderLogoData.startsWith('data:image/')) {
+                row.innerHTML = `<img src="${savedHeaderLogoData}" alt="Çelebi Oto Lastik" class="header-logo-img">`;
             } else {
                 row.innerHTML = `<h1 id="headerTitleText">ÇELEBİ OTO LASTİK - CARİ HESAP 📑</h1>`;
             }
         }
 
+        function applyLoginBg() {
+            const loginEl = document.getElementById('loginSection');
+            if (!loginEl) return;
+            const bg = isSafeImageUrl(loginBgUrl) ? loginBgUrl.trim() : DEFAULT_LOGIN_BG;
+            loginEl.style.backgroundImage = `linear-gradient(rgba(11, 15, 25, 0.88), rgba(15, 23, 42, 0.95)), url('${bg.replace(/'/g, '%27')}')`;
+        }
+
         window.initCariData = function() {
             applyHeaderLogo();
+            applyLoginBg();
             if (!window.db) return;
 
             window.onSnapshot(window.collection(window.db, "customers"), (snap) => {
@@ -595,7 +641,6 @@
             }
             const raw = String((tx && tx.date) || '').trim();
             if (!raw) return 0;
-            // Beklenen format: GG.AA.YYYY SS:DD:SN veya GG.AA.YYYY SS:DD
             const m = raw.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/);
             if (m) {
                 const day = parseInt(m[1], 10);
@@ -666,6 +711,7 @@
             document.getElementById('loginSection').classList.remove('hidden');
             document.getElementById('portalSection').classList.add('hidden');
             document.getElementById('password').value = '';
+            applyLoginBg();
         }
 
         function setCustomerViewMode(mode) {
@@ -675,37 +721,45 @@
             renderCustomers();
         }
 
-        function updateLogoPreviewUI() {
-            const box = document.getElementById('logoPreviewBox');
-            const img = document.getElementById('logoPreviewImg');
-            const status = document.getElementById('logoPreviewStatus');
-            if (!box || !img || !status) return;
-
-            if (savedLogoData && savedLogoData.startsWith('data:image/')) {
-                img.src = savedLogoData;
-                status.textContent = 'Logo seçildi; üst köşede ve ekstre belgesinde görünecek.';
-                box.classList.remove('hidden');
+        function updateLogoPreviewsUI() {
+            const hBox = document.getElementById('headerLogoPreviewBox');
+            const hImg = document.getElementById('headerLogoPreviewImg');
+            if (savedHeaderLogoData && savedHeaderLogoData.startsWith('data:image/')) {
+                hImg.src = savedHeaderLogoData;
+                hBox.classList.remove('hidden');
             } else {
-                img.src = '';
-                box.classList.add('hidden');
+                hImg.src = '';
+                hBox.classList.add('hidden');
+            }
+
+            const eBox = document.getElementById('ekstreLogoPreviewBox');
+            const eImg = document.getElementById('ekstreLogoPreviewImg');
+            if (savedEkstreLogoData && savedEkstreLogoData.startsWith('data:image/')) {
+                eImg.src = savedEkstreLogoData;
+                eBox.classList.remove('hidden');
+            } else {
+                eImg.src = '';
+                eBox.classList.add('hidden');
             }
         }
 
         function openPassModal() {
-            const fileInput = document.getElementById('logoFileInput');
-            if (fileInput) fileInput.value = '';
-            updateLogoPreviewUI();
+            const hInput = document.getElementById('headerLogoFileInput');
+            const eInput = document.getElementById('ekstreLogoFileInput');
+            if (hInput) hInput.value = '';
+            if (eInput) eInput.value = '';
+            document.getElementById('loginBgUrlInput').value = loginBgUrl || '';
+            updateLogoPreviewsUI();
             document.getElementById('newPassInput').value = '';
             document.getElementById('passModal').style.display = 'flex';
         }
 
-        function compressLogoImage(file, callback) {
+        function compressImageFile(file, maxSize, callback) {
             const reader = new FileReader();
             reader.onload = function(e) {
                 const rawDataUrl = e.target.result;
                 const img = new Image();
                 img.onload = function() {
-                    const maxSize = 220;
                     let width = img.width;
                     let height = img.height;
 
@@ -731,43 +785,80 @@
                     const compressedUrl = canvas.toDataURL(mimeType, 0.85);
                     callback(compressedUrl || rawDataUrl);
                 };
-                img.onerror = function() {
-                    callback(rawDataUrl);
-                };
+                img.onerror = function() { callback(rawDataUrl); };
                 img.src = rawDataUrl;
             };
             reader.readAsDataURL(file);
         }
 
-        function handleLogoFileSelect(event) {
+        function handleHeaderLogoFileSelect(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
             if (!file.type || !file.type.startsWith('image/')) {
                 alert('Lütfen geçerli bir görsel dosyası seçin.');
                 return;
             }
-
-            compressLogoImage(file, function(dataUrl) {
-                savedLogoData = dataUrl;
-                try {
-                    localStorage.setItem('celebi_ekstre_logo_data', dataUrl);
-                } catch (err) {}
+            compressImageFile(file, 260, function(dataUrl) {
+                savedHeaderLogoData = dataUrl;
+                try { localStorage.setItem('celebi_header_logo_data', dataUrl); } catch (e) {}
                 applyHeaderLogo();
-                updateLogoPreviewUI();
-                alert('Logo seçildi! Üst köşede ve ekstre belgesinde görünecek.');
+                updateLogoPreviewsUI();
+                alert('Üst header logosu seçildi!');
             });
         }
 
-        function clearLogoData() {
-            savedLogoData = '';
-            try {
-                localStorage.removeItem('celebi_ekstre_logo_data');
-            } catch (e) {}
-            const fileInput = document.getElementById('logoFileInput');
-            if (fileInput) fileInput.value = '';
+        function clearHeaderLogo() {
+            savedHeaderLogoData = '';
+            try { localStorage.removeItem('celebi_header_logo_data'); } catch (e) {}
+            const hInput = document.getElementById('headerLogoFileInput');
+            if (hInput) hInput.value = '';
             applyHeaderLogo();
-            updateLogoPreviewUI();
-            alert('Özel logo kaldırıldı; varsayılan başlık kullanılacak.');
+            updateLogoPreviewsUI();
+            alert('Header logosu kaldırıldı.');
+        }
+
+        function handleEkstreLogoFileSelect(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            if (!file.type || !file.type.startsWith('image/')) {
+                alert('Lütfen geçerli bir görsel dosyası seçin.');
+                return;
+            }
+            compressImageFile(file, 220, function(dataUrl) {
+                savedEkstreLogoData = dataUrl;
+                try { localStorage.setItem('celebi_ekstre_logo_data', dataUrl); } catch (e) {}
+                updateLogoPreviewsUI();
+                alert('Ekstre belgesi logosu seçildi!');
+            });
+        }
+
+        function clearEkstreLogo() {
+            savedEkstreLogoData = '';
+            try { localStorage.removeItem('celebi_ekstre_logo_data'); } catch (e) {}
+            const eInput = document.getElementById('ekstreLogoFileInput');
+            if (eInput) eInput.value = '';
+            updateLogoPreviewsUI();
+            alert('Ekstre logosu kaldırıldı.');
+        }
+
+        function saveLoginBgUrl() {
+            const url = document.getElementById('loginBgUrlInput').value.trim();
+            if (url && !isSafeImageUrl(url)) {
+                alert('Lütfen geçerli bir http/https görsel URL girin.');
+                return;
+            }
+            loginBgUrl = url || DEFAULT_LOGIN_BG;
+            try { localStorage.setItem('celebi_login_bg_url', loginBgUrl); } catch (e) {}
+            applyLoginBg();
+            alert('Giriş ekranı arka plan URL kaydedildi!');
+        }
+
+        function resetLoginBgUrl() {
+            loginBgUrl = DEFAULT_LOGIN_BG;
+            try { localStorage.removeItem('celebi_login_bg_url'); } catch (e) {}
+            document.getElementById('loginBgUrlInput').value = DEFAULT_LOGIN_BG;
+            applyLoginBg();
+            alert('Varsayılan giriş arka planına dönüldü.');
         }
 
         function saveNewPassword() {
@@ -921,7 +1012,6 @@
             const histEl = document.getElementById('txHistoryList');
             histEl.innerHTML = '';
 
-            // En son atılan / en güncel tarih her zaman en üstte
             custTx.sort((a, b) => parseTxDateToTimestamp(b) - parseTxDateToTimestamp(a));
 
             custTx.forEach(t => {
@@ -930,31 +1020,10 @@
                 let sign = '+';
                 let typeLabel = 'Satış / Veresiye (Alacak)';
 
-                if (t.type === 'satis') {
-                    toplamBorc += amt;
-                    bakiye += amt;
-                    colorStyle = 'var(--success-color)';
-                    sign = '+';
-                    typeLabel = 'Müşteri Borçlandırıldı (Alacak)';
-                } else if (t.type === 'tahsilat') {
-                    toplamOdeme += amt;
-                    bakiye -= amt;
-                    colorStyle = 'var(--danger-color)';
-                    sign = '-';
-                    typeLabel = 'Müşteriden Tahsilat Alındı';
-                } else if (t.type === 'bizim_borc') {
-                    toplamBorc += amt;
-                    bakiye -= amt;
-                    colorStyle = 'var(--danger-color)';
-                    sign = '-';
-                    typeLabel = 'Bizim Borcumuz (Tedarikçi)';
-                } else if (t.type === 'bizim_odeme') {
-                    toplamOdeme += amt;
-                    bakiye += amt;
-                    colorStyle = 'var(--success-color)';
-                    sign = '+';
-                    typeLabel = 'Bizim Ödememiz (Tedarikçiye Ödedik)';
-                }
+                if (t.type === 'satis') { toplamBorc += amt; bakiye += amt; colorStyle = 'var(--success-color)'; sign = '+'; typeLabel = 'Müşteri Borçlandırıldı (Alacak)'; }
+                else if (t.type === 'tahsilat') { toplamOdeme += amt; bakiye -= amt; colorStyle = 'var(--danger-color)'; sign = '-'; typeLabel = 'Müşteriden Tahsilat Alındı'; }
+                else if (t.type === 'bizim_borc') { toplamBorc += amt; bakiye -= amt; colorStyle = 'var(--danger-color)'; sign = '-'; typeLabel = 'Bizim Borcumuz (Tedarikçi)'; }
+                else if (t.type === 'bizim_odeme') { toplamOdeme += amt; bakiye += amt; colorStyle = 'var(--success-color)'; sign = '+'; typeLabel = 'Bizim Ödememiz (Tedarikçiye Ödedik)'; }
 
                 const row = document.createElement('div');
                 row.className = 'tx-item';
@@ -971,9 +1040,7 @@
                         <div class="tx-date">${escapeHtml(t.date || '')}</div>
                     </div>
                     <div class="tx-right">
-                        <div class="tx-amount" style="color: ${colorStyle};">
-                            ${sign}${formatCurrency(amt)}
-                        </div>
+                        <div class="tx-amount" style="color: ${colorStyle};">${sign}${formatCurrency(amt)}</div>
                         <button class="btn-sm-icon" onclick="editTx('${t.id}')" title="Düzenle"><i class="fa-solid fa-pen"></i></button>
                         <button class="btn-sm-icon btn-sm-del" onclick="deleteTx('${t.id}')" title="Sil"><i class="fa-solid fa-trash"></i></button>
                     </div>
@@ -989,9 +1056,7 @@
         }
 
         function renderAnaliz() {
-            let toplamCiro = 0;
-            let toplamAlacak = 0;
-            let toplamHarcama = 0;
+            let toplamCiro = 0, toplamAlacak = 0, toplamHarcama = 0;
 
             transactions.forEach(t => {
                 const amt = Number(t.amount) || 0;
@@ -1079,8 +1144,7 @@
             let rowsHtml = '';
 
             custTx.forEach((t, index) => {
-                let sign = '+';
-                let typeLabel = '';
+                let sign = '+', typeLabel = '';
                 const amt = Number(t.amount) || 0;
 
                 if (t.type === 'satis') { toplamBorc += amt; bakiye += amt; sign = '+'; typeLabel = 'Satış / Veresiye'; }
@@ -1118,14 +1182,14 @@
                 </svg>
               </div>`;
 
-            let activeLogoSrc = savedLogoData;
-            if (!activeLogoSrc) {
-                try { activeLogoSrc = localStorage.getItem('celebi_ekstre_logo_data') || ''; } catch (e) { activeLogoSrc = ''; }
+            let activeEkstreSrc = savedEkstreLogoData;
+            if (!activeEkstreSrc) {
+                try { activeEkstreSrc = localStorage.getItem('celebi_ekstre_logo_data') || ''; } catch (e) { activeEkstreSrc = ''; }
             }
 
-            const safeLogoSrc = (activeLogoSrc && activeLogoSrc.startsWith('data:image/')) ? activeLogoSrc : '';
-            const logoBlockHtml = safeLogoSrc
-                ? `<div class="logo-frame"><img src="${safeLogoSrc}" alt="Çelebi Oto Lastik Logo" class="logo-img"></div>`
+            const safeEkstreSrc = (activeEkstreSrc && activeEkstreSrc.startsWith('data:image/')) ? activeEkstreSrc : '';
+            const logoBlockHtml = safeEkstreSrc
+                ? `<div class="logo-frame"><img src="${safeEkstreSrc}" alt="Çelebi Oto Lastik Logo" class="logo-img"></div>`
                 : fallbackLogoHtml;
 
             const docHtml = `<!DOCTYPE html>
@@ -1140,7 +1204,7 @@
   .top-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); color: #ffffff; border-radius: 10px; padding: 14px 18px; border-bottom: 3px solid #f59e0b; margin-bottom: 14px; }
   .brand-left { display: flex; align-items: center; gap: 14px; }
   .logo-box { width: 58px; height: 58px; border-radius: 10px; background: rgba(245, 158, 11, 0.14); border: 1.5px solid #f59e0b; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .logo-frame { width: 64px; height: 64px; border-radius: 10px; background: #ffffff; border: 2px solid #f59e0b; display: flex; align-items: center; justify-content: center; padding: 4px; flex-shrink: 0; overflow: hidden; }
+  .logo-frame { width: 68px; height: 68px; border-radius: 10px; background: transparent; display: flex; align-items: center; justify-content: center; padding: 2px; flex-shrink: 0; overflow: hidden; }
   .logo-img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
   .badge { display: inline-block; background: #f59e0b; color: #0f172a; font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 4px; margin-bottom: 4px; }
   h1 { font-size: 20px; font-weight: 900; color: #ffffff; }
