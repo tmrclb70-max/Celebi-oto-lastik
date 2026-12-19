@@ -70,14 +70,17 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
         body { background-color: var(--bg-color); color: var(--text-main); min-height: 100vh; padding-bottom: 40px; overflow-x: hidden; }
 
-        header { 
+        header {
             background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-            border-bottom: 3px solid var(--accent-yellow); 
-            padding: 18px 0; 
-            box-shadow: 0 4px 25px rgba(0,0,0,0.7); 
+            border-bottom: 3px solid var(--accent-yellow);
+            padding: 18px 0;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.7);
         }
 
         .header-container { max-width: 1300px; margin: 0 auto; padding: 0 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .header-title { display: flex; flex-direction: column; gap: 4px; }
+        .header-brand-row { display: flex; align-items: center; gap: 10px; }
+        .header-logo-img { max-height: 46px; max-width: 220px; object-fit: contain; background: #ffffff; padding: 3px 6px; border-radius: 6px; }
         .header-title h1 { font-size: 1.6rem; font-weight: 900; color: #ffffff; letter-spacing: 1px; text-transform: uppercase; }
         .header-title p { font-size: 0.85rem; color: var(--accent-yellow); font-style: italic; font-weight: 600; }
 
@@ -96,10 +99,10 @@
             display: flex; justify-content: center; align-items: center; z-index: 2000; padding: 20px;
         }
 
-        .login-card { 
-            width: 100%; max-width: 450px; background: rgba(21, 28, 44, 0.88); 
-            padding: 35px 25px; border-radius: 20px; border: 1.5px solid var(--accent-purple); 
-            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3); text-align: center; 
+        .login-card {
+            width: 100%; max-width: 450px; background: rgba(21, 28, 44, 0.88);
+            padding: 35px 25px; border-radius: 20px; border: 1.5px solid var(--accent-purple);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3); text-align: center;
             backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
         }
 
@@ -111,104 +114,86 @@
         .form-group label { display: block; margin-bottom: 5px; font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
         .form-control { width: 100%; padding: 11px; border-radius: 8px; border: 1px solid var(--card-border); background: #0b0f19; color: white; font-size: 0.95rem; }
         .form-control:focus { outline: none; border-color: var(--accent-yellow); box-shadow: 0 0 10px rgba(245, 158, 11, 0.3); }
+        .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-        /* PARLAK BUTONLAR */
-        .btn-primary { 
-            width: 100%; padding: 13px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); 
-            color: #000; font-weight: 900; border: none; border-radius: 10px; cursor: pointer; 
-            font-size: 1rem; transition: 0.2s; box-shadow: 0 4px 18px rgba(245, 158, 11, 0.4); 
+        .btn-primary {
+            width: 100%; padding: 13px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #000; font-weight: 900; border: none; border-radius: 10px; cursor: pointer;
+            font-size: 1rem; transition: 0.2s; box-shadow: 0 4px 18px rgba(245, 158, 11, 0.4);
             display: flex; align-items: center; justify-content: center; gap: 8px;
         }
         .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(245, 158, 11, 0.6); }
 
         .btn-secondary-outline {
-            width: 100%;
-            margin-top: 8px;
-            padding: 10px;
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--text-main);
-            font-weight: 700;
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 0.88rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
+            width: 100%; margin-top: 8px; padding: 10px; background: rgba(255, 255, 255, 0.06);
+            color: var(--text-main); font-weight: 700; border: 1px solid var(--card-border);
+            border-radius: 10px; cursor: pointer; font-size: 0.88rem; display: flex;
+            align-items: center; justify-content: center; gap: 6px;
         }
         .btn-secondary-outline:hover { border-color: var(--accent-yellow); color: var(--accent-yellow); }
 
         .logo-preview-box {
-            margin-top: 10px;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px dashed var(--card-border);
-            background: #0b0f19;
-            display: flex;
-            align-items: center;
-            gap: 12px;
+            margin-top: 10px; padding: 10px; border-radius: 8px; border: 1px dashed var(--card-border);
+            background: #0b0f19; display: flex; align-items: center; gap: 12px;
         }
-        .logo-preview-box img {
-            width: 58px;
-            height: 58px;
-            object-fit: contain;
-            background: #ffffff;
-            border-radius: 6px;
-            padding: 3px;
-        }
-        .logo-preview-text {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
+        .logo-preview-box img { width: 58px; height: 58px; object-fit: contain; background: #ffffff; border-radius: 6px; padding: 3px; }
+        .logo-preview-text { font-size: 0.78rem; color: var(--text-muted); }
 
         /* SEKMELER VE KARTLAR */
         .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px; }
-        .summary-card { 
-            background: linear-gradient(145deg, #151c2c, #0f1523); border: 1px solid var(--card-border); 
-            padding: 16px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3); 
+        .summary-card {
+            background: linear-gradient(145deg, #151c2c, #0f1523); border: 1px solid var(--card-border);
+            padding: 16px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
         }
         .summary-card h4 { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
         .summary-card .amount { font-size: 1.25rem; font-weight: 900; }
 
         .tab-buttons { display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap; }
-        .tab-btn { 
-            flex: 1; min-width: 130px; padding: 12px 10px; background: var(--card-bg); 
-            border: 1px solid var(--card-border); color: var(--text-main); font-weight: 700; 
-            border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; 
-            gap: 6px; font-size: 0.9rem; transition: 0.2s; 
+        .tab-btn {
+            flex: 1; min-width: 130px; padding: 12px 10px; background: var(--card-bg);
+            border: 1px solid var(--card-border); color: var(--text-main); font-weight: 700;
+            border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            gap: 6px; font-size: 0.9rem; transition: 0.2s;
         }
-        .tab-btn.active { 
-            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); 
-            border-color: var(--accent-purple); color: #fff; box-shadow: 0 4px 18px rgba(139, 92, 246, 0.5); 
+        .tab-btn.active {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+            border-color: var(--accent-purple); color: #fff; box-shadow: 0 4px 18px rgba(139, 92, 246, 0.5);
         }
 
-        .btn-notif-bar { 
-            position: relative; background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger-color); 
-            color: #fff; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: 700; 
-            display: flex; align-items: center; gap: 8px; font-size: 0.85rem; margin-bottom: 15px; 
-            box-shadow: 0 0 12px rgba(239, 68, 68, 0.2); 
+        .btn-notif-bar {
+            position: relative; background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger-color);
+            color: #fff; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: 700;
+            display: flex; align-items: center; gap: 8px; font-size: 0.85rem; margin-bottom: 15px;
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.2);
         }
         .notif-badge { background: var(--danger-color); color: white; font-size: 0.75rem; font-weight: 800; padding: 2px 7px; border-radius: 10px; }
 
-        .action-bar { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }
+        .action-bar { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; align-items: center; }
         .search-box { flex: 1; min-width: 220px; position: relative; }
         .search-box i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
         .search-box input { width: 100%; padding: 10px 10px 10px 38px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; color: white; font-size: 0.9rem; }
 
-        .btn-add-customer { 
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border: none; 
-            padding: 10px 16px; border-radius: 10px; font-weight: 800; cursor: pointer; display: flex; 
-            align-items: center; gap: 6px; font-size: 0.9rem; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); 
+        .view-toggle-group { display: flex; gap: 6px; }
+        .btn-view-mode {
+            background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-main);
+            padding: 10px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.84rem;
+            display: flex; align-items: center; gap: 6px; transition: 0.2s;
+        }
+        .btn-view-mode.active { background: var(--accent-yellow); color: #000; border-color: var(--accent-yellow); }
+
+        .btn-add-customer {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border: none;
+            padding: 10px 16px; border-radius: 10px; font-weight: 800; cursor: pointer; display: flex;
+            align-items: center; gap: 6px; font-size: 0.9rem; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
         }
 
-        /* MÜŞTERİ LİSTESİ */
+        /* MÜŞTERİ LİSTESİ - KART GÖRÜNÜMÜ */
         .customer-list { display: flex; flex-direction: column; gap: 8px; }
-        .customer-item { 
-            background: var(--card-bg); border: 1px solid var(--card-border); padding: 12px 16px; 
-            border-radius: 12px; display: flex; justify-content: space-between; align-items: center; 
-            transition: 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.2); 
+        .customer-item {
+            background: var(--card-bg); border: 1px solid var(--card-border); padding: 12px 16px;
+            border-radius: 12px; display: flex; justify-content: space-between; align-items: center;
+            transition: 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
         }
         .customer-item:hover { border-color: var(--accent-yellow); box-shadow: 0 0 12px rgba(245, 158, 11, 0.2); }
         .customer-info-area { cursor: pointer; flex: 1; }
@@ -216,8 +201,14 @@
         .customer-phone { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
         .customer-right-area { display: flex; align-items: center; gap: 12px; }
         .customer-balance { font-size: 1.05rem; font-weight: 900; text-align: right; cursor: pointer; }
-
         .cust-action-btns { display: flex; gap: 6px; }
+
+        /* MÜŞTERİ LİSTESİ - TABLO GÖRÜNÜMÜ */
+        .customer-table-wrap { width: 100%; overflow-x: auto; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; }
+        .customer-table { width: 100%; border-collapse: collapse; min-width: 620px; }
+        .customer-table th { background: #0f172a; color: var(--accent-yellow); text-align: left; padding: 12px 14px; font-size: 0.82rem; border-bottom: 1px solid var(--card-border); }
+        .customer-table td { padding: 11px 14px; border-bottom: 1px solid rgba(42, 54, 79, 0.6); font-size: 0.9rem; vertical-align: middle; }
+        .customer-table tr:hover td { background: rgba(245, 158, 11, 0.06); }
 
         /* MODAL VE DETAY */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: flex-start; z-index: 3000; padding: 15px; overflow-y: auto; }
@@ -233,39 +224,20 @@
         .tx-item { background: #0b0f19; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
         .tx-desc { font-size: 0.9rem; font-weight: 700; color: #fff; }
         .tx-sub-info { font-size: 0.78rem; color: var(--accent-yellow); margin-top: 2px; display: flex; gap: 8px; flex-wrap: wrap; }
-        .tx-date { font-size: 0.72rem; color: var(--text-muted); }
-        .tx-right { text-align: right; display: flex; align-items: center; gap: 8px; }
-        .tx-amount { font-weight: 900; font-size: 0.95rem; }
+        .tx-date { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+        .tx-right { text-align: right; display: flex; align-items: center; gap: 6px; }
+        .tx-amount { font-weight: 900; font-size: 0.95rem; margin-right: 4px; }
 
-        /* KASA AKORDEON (GÜN BAŞLIĞI VE AÇILIR-KAPANIR YAPI) */
-        .day-group-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; margin-bottom: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
-        .day-group-title { font-size: 0.95rem; font-weight: 800; color: var(--accent-yellow); padding: 12px 16px; background: rgba(245, 158, 11, 0.12); cursor: pointer; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; user-select: none; transition: 0.2s; border-left: 5px solid var(--accent-yellow); }
-        .day-group-title:hover { background: rgba(245, 158, 11, 0.2); }
-        .day-summary-badges { font-size: 0.82rem; display: flex; gap: 10px; flex-wrap: wrap; font-weight: 700; }
-        .day-group-content { padding: 10px; display: flex; flex-direction: column; gap: 8px; background: #0f1523; border-top: 1px solid var(--card-border); }
-        
-        .btn-sm-icon { background: rgba(255,255,255,0.08); border: 1px solid var(--card-border); color: #fff; width: 32px; height: 32px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.82rem; transition: 0.2s; }
+        .btn-sm-icon { background: rgba(255,255,255,0.08); border: 1px solid var(--card-border); color: #fff; width: 32px; height: 32px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem; transition: 0.2s; }
         .btn-sm-icon:hover { border-color: var(--accent-yellow); color: var(--accent-yellow); background: rgba(245, 158, 11, 0.15); }
         .btn-sm-del:hover { border-color: var(--danger-color); color: var(--danger-color); background: rgba(239, 68, 68, 0.15); }
 
-        /* EKSTRE BELGE / WHATSAPP PAYLAŞIM BUTONU */
-        .btn-pdf-big { 
-            width: 100%; 
-            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); 
-            color: #ffffff; 
-            border: 1px solid #f87171; 
-            padding: 12px; 
-            border-radius: 10px; 
-            font-weight: 900; 
-            cursor: pointer; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            gap: 8px; 
-            font-size: 0.95rem; 
-            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4); 
-            margin-bottom: 12px;
-            transition: 0.2s;
+        .btn-pdf-big {
+            width: 100%; background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            color: #ffffff; border: 1px solid #f87171; padding: 12px; border-radius: 10px;
+            font-weight: 900; cursor: pointer; display: flex; align-items: center;
+            justify-content: center; gap: 8px; font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4); margin-bottom: 12px; transition: 0.2s;
         }
         .btn-pdf-big:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(239, 68, 68, 0.6); }
 
@@ -273,11 +245,12 @@
 
         @media (max-width: 768px) {
             .header-title h1 { font-size: 1.2rem; }
-            .action-bar { flex-direction: column; }
+            .action-bar { flex-direction: column; align-items: stretch; }
             .btn-add-customer { height: 40px; justify-content: center; }
             .customer-item { flex-direction: column; align-items: flex-start; gap: 8px; }
             .customer-right-area { width: 100%; justify-content: space-between; border-top: 1px dashed var(--card-border); padding-top: 6px; margin-top: 2px; }
             .modal-content { max-width: 100%; }
+            .form-grid-2 { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -288,7 +261,7 @@
         <div class="login-card">
             <h1 class="login-brand-title">Çelebi Oto Lastik</h1>
             <p class="login-slogan">"Yolunuzda Güven, Lastiğinizde Kalite"</p>
-            
+
             <div class="login-welcome-text">
                 <i class="fa-solid fa-file-invoice-dollar" style="color: var(--accent-purple);"></i>
                 Lütfen şifrenizi girerek oturum açın
@@ -310,7 +283,9 @@
     <header>
         <div class="header-container">
             <div class="header-title">
-                <h1>ÇELEBİ OTO LASTİK - CARİ HESAP 📑</h1>
+                <div class="header-brand-row" id="headerBrandRow">
+                    <h1 id="headerTitleText">ÇELEBİ OTO LASTİK - CARİ HESAP 📑</h1>
+                </div>
                 <p>"Yolunuzda Güven, Lastiğinizde Kalite"</p>
             </div>
             <div class="header-right-btns">
@@ -324,10 +299,9 @@
     <!-- ANA PORTAL ALANI -->
     <div id="portalSection" class="main-container hidden">
 
-        <!-- SEKMELER -->
+        <!-- SEKMELER (GELİR/GİDER KALDIRILDI) -->
         <div class="tab-buttons">
             <button class="tab-btn active" id="tabCariBtn" onclick="switchTab('cari')"><i class="fa-solid fa-users"></i> Müşteri Cari</button>
-            <button class="tab-btn" id="tabKasabtn" onclick="switchTab('kasa')"><i class="fa-solid fa-cash-register"></i> Gelir / Gider</button>
             <button class="tab-btn" id="tabAnalizBtn" onclick="switchTab('analiz')"><i class="fa-solid fa-chart-line"></i> Analiz & Kar/Zarar</button>
         </div>
 
@@ -360,47 +334,14 @@
                     <i class="fa-solid fa-magnifying-glass"></i>
                     <input type="text" id="searchCustomerInput" oninput="renderCustomers()" placeholder="Müşteri Adı veya Telefon Ara... 🔍">
                 </div>
+                <div class="view-toggle-group">
+                    <button type="button" class="btn-view-mode active" id="btnCardView" onclick="setCustomerViewMode('card')"><i class="fa-solid fa-grip"></i> Kart Görünümü</button>
+                    <button type="button" class="btn-view-mode" id="btnTableView" onclick="setCustomerViewMode('table')"><i class="fa-solid fa-table"></i> Tablo Görünümü</button>
+                </div>
                 <button class="btn-add-customer" onclick="openAddCustomerModal()"><i class="fa-solid fa-user-plus"></i> Yeni Müşteri Ekle</button>
             </div>
 
             <div id="customerList" class="customer-list"></div>
-        </div>
-
-        <!-- GELİR / GİDER SEKMESİ -->
-        <div id="kasaView" class="hidden">
-            <div class="summary-grid">
-                <div class="summary-card">
-                    <div>
-                        <h4>TOPLAM GELİR 📈</h4>
-                        <div class="amount" id="kasaTotalGelir" style="color: var(--success-color);">₺0,00</div>
-                    </div>
-                    <i class="fa-solid fa-arrow-down-long fa-2x" style="color: var(--success-color);"></i>
-                </div>
-                <div class="summary-card">
-                    <div>
-                        <h4>TOPLAM GİDER 📉</h4>
-                        <div class="amount" id="kasaTotalGider" style="color: var(--danger-color);">₺0,00</div>
-                    </div>
-                    <i class="fa-solid fa-arrow-up-long fa-2x" style="color: var(--danger-color);"></i>
-                </div>
-                <div class="summary-card">
-                    <div>
-                        <h4>NET KASA DURUMU 💼</h4>
-                        <div class="amount" id="kasaNet" style="color: var(--accent-yellow);">₺0,00</div>
-                    </div>
-                    <i class="fa-solid fa-wallet fa-2x" style="color: var(--accent-yellow);"></i>
-                </div>
-            </div>
-
-            <div class="action-bar">
-                <button class="btn-add-customer" style="background: var(--blue-color);" onclick="openAddKasaModal()"><i class="fa-solid fa-plus-circle"></i> Yeni Gelir / Gider Ekle</button>
-                <div class="search-box">
-                    <i class="fa-solid fa-calendar-days"></i>
-                    <input type="text" id="searchKasaDateInput" oninput="renderKasa()" placeholder="Tarih veya Açıklama Ara (Örn: 10.11.2026)... 🔍">
-                </div>
-            </div>
-
-            <div id="kasaList"></div>
         </div>
 
         <!-- ANALİZ SEKMESİ -->
@@ -468,7 +409,6 @@
             </div>
             <p id="detCustPhone" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;"></p>
 
-            <!-- EKSTRE BELGE / WHATSAPP PAYLAŞIM BUTONU -->
             <button class="btn-pdf-big" onclick="generateCustomerPDF()">
                 <i class="fa-solid fa-file-lines"></i> EKSTRE BELGESİ OLUŞTUR / WHATSAPP'TAN GÖNDER
             </button>
@@ -522,6 +462,16 @@
                 <label>Açıklama / Yapılan İş * (ZORUNLU)</label>
                 <input type="text" id="txDesc" class="form-control" placeholder="Örn: 2 Adet Petlas Lastik Satışı, Balans Ayarı vb.">
             </div>
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label>Araç Plakası (Opsiyonel)</label>
+                    <input type="text" id="txPlate" class="form-control" oninput="this.value = this.value.toLocaleUpperCase('tr-TR')" placeholder="Örn: 70 ABC 123">
+                </div>
+                <div class="form-group">
+                    <label>Şoför İsmi (Opsiyonel)</label>
+                    <input type="text" id="txDriver" class="form-control" placeholder="Örn: Mehmet Kaya">
+                </div>
+            </div>
             <div class="form-group hidden" id="paymentMethodGroup">
                 <label>Ödeme Yöntemi * (ZORUNLU)</label>
                 <select id="txPaymentMethod" class="form-control">
@@ -531,62 +481,21 @@
                     <option value="Kredi Kartı">Kredi Kartı 💳</option>
                 </select>
             </div>
-            <div class="form-group" id="dueDateGroup">
-                <label>Ödeme Sözü / Vade Tarihi (Opsiyonel 📅)</label>
-                <input type="date" id="txDueDate" class="form-control">
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label>İşlem Tarihi ve Saati *</label>
+                    <input type="datetime-local" id="txDateInput" class="form-control" step="1">
+                </div>
+                <div class="form-group" id="dueDateGroup">
+                    <label>Ödeme Sözü / Vade Tarihi (Opsiyonel 📅)</label>
+                    <input type="date" id="txDueDate" class="form-control">
+                </div>
             </div>
             <div class="form-group">
                 <label>Tutar (TL) *</label>
                 <input type="number" id="txAmount" class="form-control" placeholder="Örn: 1500">
             </div>
             <button class="btn-primary" style="background: var(--success-color); color: white;" onclick="saveTransaction()"><i class="fa-solid fa-check"></i> İşlemi Kaydet</button>
-        </div>
-    </div>
-
-    <!-- GELİR / GİDER MODAL -->
-    <div id="addKasaModal" class="modal">
-        <div class="modal-content" style="max-width: 550px;">
-            <div class="modal-header">
-                <h3 id="kasaModalTitle"><i class="fa-solid fa-cash-register"></i> Günlük Gelir / Gider Kaydı</h3>
-                <span class="close-btn" onclick="closeModal('addKasaModal')">&times;</span>
-            </div>
-            <input type="hidden" id="editingKasaId" value="">
-            <div class="form-group">
-                <label>İşlem Tarihi *</label>
-                <input type="date" id="kasaDate" class="form-control">
-            </div>
-            <div class="form-group">
-                <label>İşlemi Yapan Kişi *</label>
-                <select id="kasaUser" class="form-control">
-                    <option value="Tamer ÇELEBİ">Tamer ÇELEBİ</option>
-                    <option value="İbrahim ÇELEBİ">İbrahim ÇELEBİ</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Tür *</label>
-                <select id="kasaType" class="form-control">
-                    <option value="gelir">GELİR 📥 (1 Adet Tamir Yapıldı vb.)</option>
-                    <option value="gider">GİDER 📤 (Ekmek, Yemek, Dükkan Masrafı vb.)</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Yapılan İş / Açıklama * (ZORUNLU)</label>
-                <input type="text" id="kasaDesc" class="form-control" placeholder="Örn: 1 Adet Tamir Yapıldı, Ekmek Yemek Alındı vb.">
-            </div>
-            <div class="form-group">
-                <label>Ödeme Yöntemi * (ZORUNLU)</label>
-                <select id="kasaMethod" class="form-control">
-                    <option value="">-- Ödeme Yöntemi Seçin --</option>
-                    <option value="Nakit">Nakit Para 💵</option>
-                    <option value="İBAN / EFT">İBAN / EFT 🏦</option>
-                    <option value="Kredi Kartı">Kredi Kartı Çekimi 💳</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Tutar (TL) *</label>
-                <input type="number" id="kasaAmount" class="form-control" placeholder="Örn: 200">
-            </div>
-            <button class="btn-primary" style="background: var(--blue-color); color: white;" onclick="saveKasaRecord()"><i class="fa-solid fa-check"></i> Kaydet</button>
         </div>
     </div>
 
@@ -599,16 +508,16 @@
             </div>
 
             <div class="form-group">
-                <label><i class="fa-solid fa-folder-open"></i> Bilgisayardan Ekstre Logosu Seç</label>
+                <label><i class="fa-solid fa-folder-open"></i> Bilgisayardan Logo / Görsel Seç (Üst Köşe & Ekstre)</label>
                 <input type="file" id="logoFileInput" class="form-control" accept="image/*" onchange="handleLogoFileSelect(event)">
                 <div class="settings-help">
-                    Bilgisayarındaki PNG, JPG veya WEBP logo dosyasını seçtiğinde doğrudan ekstre belgesinin içine gömülür; belgeyi başka cihazda veya WhatsApp'ta açsan bile logo görünür.
+                    Seçtiğin görsel sol üstteki başlık yerinde ve ekstre belgesinde görünür; altındaki slogan korunur.
                 </div>
                 <div id="logoPreviewBox" class="logo-preview-box hidden">
                     <img id="logoPreviewImg" src="" alt="Seçilen Logo">
                     <div id="logoPreviewStatus" class="logo-preview-text">Özel logo seçildi.</div>
                 </div>
-                <button class="btn-secondary-outline" onclick="clearLogoData()"><i class="fa-solid fa-trash"></i> Logoyu Kaldır (Varsayılan Simge)</button>
+                <button class="btn-secondary-outline" onclick="clearLogoData()"><i class="fa-solid fa-trash"></i> Logoyu Kaldır (Varsayılan Başlık)</button>
             </div>
 
             <hr class="settings-divider">
@@ -635,8 +544,8 @@
     <script>
         let customers = [];
         let transactions = [];
-        let kasaRecords = [];
         let activeCustomer = null;
+        let customerViewMode = 'card';
         let currentPassword = localStorage.getItem('celebi_cari_pass') || 'çelebi166';
         let savedLogoData = '';
         try {
@@ -645,14 +554,18 @@
             savedLogoData = '';
         }
 
-        try {
-            const localKasa = localStorage.getItem('celebi_local_kasa');
-            if (localKasa) {
-                kasaRecords = JSON.parse(localKasa);
+        function applyHeaderLogo() {
+            const row = document.getElementById('headerBrandRow');
+            if (!row) return;
+            if (savedLogoData && savedLogoData.startsWith('data:image/')) {
+                row.innerHTML = `<img src="${savedLogoData}" alt="Çelebi Oto Lastik" class="header-logo-img">`;
+            } else {
+                row.innerHTML = `<h1 id="headerTitleText">ÇELEBİ OTO LASTİK - CARİ HESAP 📑</h1>`;
             }
-        } catch(e) {}
+        }
 
         window.initCariData = function() {
+            applyHeaderLogo();
             if (!window.db) return;
 
             window.onSnapshot(window.collection(window.db, "customers"), (snap) => {
@@ -670,32 +583,70 @@
                 renderAnaliz();
                 if (activeCustomer) openCustomerDetail(activeCustomer.id);
             });
-
-            window.onSnapshot(window.collection(window.db, "kasa"), (snap) => {
-                let remoteRecords = [];
-                snap.forEach(d => {
-                    let dData = d.data();
-                    remoteRecords.push({ id: d.id, ...dData, amount: Number(dData.amount) || 0 });
-                });
-                
-                if (remoteRecords.length > 0) {
-                    kasaRecords = remoteRecords;
-                    localStorage.setItem('celebi_local_kasa', JSON.stringify(kasaRecords));
-                }
-
-                renderKasa();
-                renderAnaliz();
-            }, (error) => {
-                renderKasa();
-                renderAnaliz();
-            });
-
-            renderKasa();
-            renderAnaliz();
         };
 
         function formatCurrency(val) {
             return '₺' + Number(val || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function parseTxDateToTimestamp(tx) {
+            if (tx && typeof tx.timestamp === 'number' && !isNaN(tx.timestamp)) {
+                return tx.timestamp;
+            }
+            const raw = String((tx && tx.date) || '').trim();
+            if (!raw) return 0;
+            // Beklenen format: GG.AA.YYYY SS:DD:SN veya GG.AA.YYYY SS:DD
+            const m = raw.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/);
+            if (m) {
+                const day = parseInt(m[1], 10);
+                const month = parseInt(m[2], 10) - 1;
+                const year = parseInt(m[3], 10);
+                const hour = parseInt(m[4] || '0', 10);
+                const min = parseInt(m[5] || '0', 10);
+                const sec = parseInt(m[6] || '0', 10);
+                return new Date(year, month, day, hour, min, sec).getTime();
+            }
+            const parsed = Date.parse(raw);
+            return isNaN(parsed) ? 0 : parsed;
+        }
+
+        function dateStrToInputValue(dateStr) {
+            const raw = String(dateStr || '').trim();
+            const m = raw.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/);
+            if (m) {
+                const day = String(m[1]).padStart(2, '0');
+                const month = String(m[2]).padStart(2, '0');
+                const year = m[3];
+                const hour = String(m[4] || '00').padStart(2, '0');
+                const min = String(m[5] || '00').padStart(2, '0');
+                const sec = String(m[6] || '00').padStart(2, '0');
+                return `${year}-${month}-${day}T${hour}:${min}:${sec}`;
+            }
+            const now = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+        }
+
+        function inputValueToDateStr(inputVal) {
+            if (!inputVal) {
+                const now = new Date();
+                const pad = n => String(n).padStart(2, '0');
+                return {
+                    dateStr: `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`,
+                    timestamp: now.getTime()
+                };
+            }
+            const [datePart, timePartRaw] = inputVal.split('T');
+            const [year, month, day] = datePart.split('-');
+            const timeParts = (timePartRaw || '00:00:00').split(':');
+            const hour = String(timeParts[0] || '00').padStart(2, '0');
+            const min = String(timeParts[1] || '00').padStart(2, '0');
+            const sec = String(timeParts[2] || '00').padStart(2, '0');
+            const ts = new Date(Number(year), Number(month) - 1, Number(day), Number(hour), Number(min), Number(sec)).getTime();
+            return {
+                dateStr: `${day}.${month}.${year} ${hour}:${min}:${sec}`,
+                timestamp: isNaN(ts) ? Date.now() : ts
+            };
         }
 
         function login() {
@@ -703,7 +654,9 @@
             if (p === currentPassword || p === 'çelebi166' || p === 'celebi166') {
                 document.getElementById('loginSection').classList.add('hidden');
                 document.getElementById('portalSection').classList.remove('hidden');
-                renderKasa();
+                applyHeaderLogo();
+                renderCustomers();
+                renderAnaliz();
             } else {
                 alert('Şifre hatalı!');
             }
@@ -715,6 +668,13 @@
             document.getElementById('password').value = '';
         }
 
+        function setCustomerViewMode(mode) {
+            customerViewMode = mode;
+            document.getElementById('btnCardView').classList.toggle('active', mode === 'card');
+            document.getElementById('btnTableView').classList.toggle('active', mode === 'table');
+            renderCustomers();
+        }
+
         function updateLogoPreviewUI() {
             const box = document.getElementById('logoPreviewBox');
             const img = document.getElementById('logoPreviewImg');
@@ -723,7 +683,7 @@
 
             if (savedLogoData && savedLogoData.startsWith('data:image/')) {
                 img.src = savedLogoData;
-                status.textContent = 'Logo seçildi ve ekstre belgesine eklenecek.';
+                status.textContent = 'Logo seçildi; üst köşede ve ekstre belgesinde görünecek.';
                 box.classList.remove('hidden');
             } else {
                 img.src = '';
@@ -745,7 +705,7 @@
                 const rawDataUrl = e.target.result;
                 const img = new Image();
                 img.onload = function() {
-                    const maxSize = 160;
+                    const maxSize = 220;
                     let width = img.width;
                     let height = img.height;
 
@@ -791,11 +751,10 @@
                 savedLogoData = dataUrl;
                 try {
                     localStorage.setItem('celebi_ekstre_logo_data', dataUrl);
-                } catch (err) {
-                    // Tarayıcı kotası dolsa bile bellek içi savedLogoData ile ekstreye gömülür
-                }
+                } catch (err) {}
+                applyHeaderLogo();
                 updateLogoPreviewUI();
-                alert('Logo seçildi! Oluşturacağın ekstre belgesinin üst kısmında görünecek.');
+                alert('Logo seçildi! Üst köşede ve ekstre belgesinde görünecek.');
             });
         }
 
@@ -806,8 +765,9 @@
             } catch (e) {}
             const fileInput = document.getElementById('logoFileInput');
             if (fileInput) fileInput.value = '';
+            applyHeaderLogo();
             updateLogoPreviewUI();
-            alert('Özel logo kaldırıldı; varsayılan simge kullanılacak.');
+            alert('Özel logo kaldırıldı; varsayılan başlık kullanılacak.');
         }
 
         function saveNewPassword() {
@@ -825,20 +785,14 @@
 
         function switchTab(tab) {
             document.getElementById('cariView').classList.add('hidden');
-            document.getElementById('kasaView').classList.add('hidden');
             document.getElementById('analizView').classList.add('hidden');
 
             document.getElementById('tabCariBtn').classList.remove('active');
-            document.getElementById('tabKasabtn').classList.remove('active');
             document.getElementById('tabAnalizBtn').classList.remove('active');
 
             if (tab === 'cari') {
                 document.getElementById('cariView').classList.remove('hidden');
                 document.getElementById('tabCariBtn').classList.add('active');
-            } else if (tab === 'kasa') {
-                document.getElementById('kasaView').classList.remove('hidden');
-                document.getElementById('tabKasabtn').classList.add('active');
-                renderKasa();
             } else if (tab === 'analiz') {
                 document.getElementById('analizView').classList.remove('hidden');
                 document.getElementById('tabAnalizBtn').classList.add('active');
@@ -873,44 +827,82 @@
             let totalAlacak = 0;
             let totalBorc = 0;
 
-            const filtered = customers.filter(c => c.name.toLowerCase().includes(search) || (c.phone && c.phone.includes(search)));
-            filtered.sort((a,b) => a.name.localeCompare(b.name));
+            const filtered = customers.filter(c => (c.name || '').toLowerCase().includes(search) || (c.phone && c.phone.includes(search)));
+            filtered.sort((a,b) => (a.name || '').localeCompare(b.name || '', 'tr'));
 
-            filtered.forEach(c => {
+            const rowsData = filtered.map(c => {
                 const custTx = transactions.filter(t => t.customerId === c.id);
                 let bakiye = 0;
                 custTx.forEach(t => {
-                    if (t.type === 'satis') bakiye += Number(t.amount);
-                    else if (t.type === 'tahsilat') bakiye -= Number(t.amount);
-                    else if (t.type === 'bizim_borc') bakiye -= Number(t.amount);
-                    else if (t.type === 'bizim_odeme') bakiye += Number(t.amount);
+                    const amt = Number(t.amount) || 0;
+                    if (t.type === 'satis') bakiye += amt;
+                    else if (t.type === 'tahsilat') bakiye -= amt;
+                    else if (t.type === 'bizim_borc') bakiye -= amt;
+                    else if (t.type === 'bizim_odeme') bakiye += amt;
                 });
 
-                if (bakiye > 0) {
-                    totalAlacak += bakiye;
-                } else if (bakiye < 0) {
-                    totalBorc += Math.abs(bakiye);
-                }
+                if (bakiye > 0) totalAlacak += bakiye;
+                else if (bakiye < 0) totalBorc += Math.abs(bakiye);
 
-                const item = document.createElement('div');
-                item.className = 'customer-item';
-                item.innerHTML = `
-                    <div class="customer-info-area" onclick="openCustomerDetail('${c.id}')">
-                        <div class="customer-name">${c.name}</div>
-                        <div class="customer-phone"><i class="fa-solid fa-phone"></i> ${c.phone || 'Telefon yok'}</div>
-                    </div>
-                    <div class="customer-right-area">
-                        <div class="customer-balance" onclick="openCustomerDetail('${c.id}')" style="color: ${bakiye > 0 ? 'var(--success-color)' : (bakiye < 0 ? 'var(--danger-color)' : 'var(--text-muted)')};">
-                            ${formatCurrency(bakiye)}
-                        </div>
-                        <div class="cust-action-btns">
-                            <button class="btn-sm-icon" onclick="editCustomer('${c.id}')"><i class="fa-solid fa-pen"></i></button>
-                            <button class="btn-sm-icon btn-sm-del" onclick="deleteCustomer('${c.id}')"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                    </div>
-                `;
-                listEl.appendChild(item);
+                return { customer: c, balance: bakiye, txCount: custTx.length };
             });
+
+            if (customerViewMode === 'table') {
+                const wrap = document.createElement('div');
+                wrap.className = 'customer-table-wrap';
+                wrap.innerHTML = `
+                    <table class="customer-table">
+                        <thead>
+                            <tr>
+                                <th>Müşteri / Firma</th>
+                                <th>Telefon</th>
+                                <th>İşlem</th>
+                                <th style="text-align:right;">Net Bakiye</th>
+                                <th style="text-align:right;">İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rowsData.map(({ customer: c, balance: bakiye, txCount }) => {
+                                const color = bakiye > 0 ? 'var(--success-color)' : (bakiye < 0 ? 'var(--danger-color)' : 'var(--text-muted)');
+                                return `
+                                    <tr>
+                                        <td style="font-weight:800;cursor:pointer;" onclick="openCustomerDetail('${c.id}')">${escapeHtml(c.name)}</td>
+                                        <td style="color:var(--text-muted);">${escapeHtml(c.phone || 'Telefon yok')}</td>
+                                        <td>${txCount}</td>
+                                        <td style="text-align:right;font-weight:900;color:${color};cursor:pointer;" onclick="openCustomerDetail('${c.id}')">${formatCurrency(bakiye)}</td>
+                                        <td style="text-align:right;white-space:nowrap;">
+                                            <button class="btn-sm-icon" onclick="editCustomer('${c.id}')" title="Düzenle"><i class="fa-solid fa-pen"></i></button>
+                                            <button class="btn-sm-icon btn-sm-del" onclick="deleteCustomer('${c.id}')" title="Sil"><i class="fa-solid fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                `;
+                listEl.appendChild(wrap);
+            } else {
+                rowsData.forEach(({ customer: c, balance: bakiye }) => {
+                    const item = document.createElement('div');
+                    item.className = 'customer-item';
+                    item.innerHTML = `
+                        <div class="customer-info-area" onclick="openCustomerDetail('${c.id}')">
+                            <div class="customer-name">${escapeHtml(c.name)}</div>
+                            <div class="customer-phone"><i class="fa-solid fa-phone"></i> ${escapeHtml(c.phone || 'Telefon yok')}</div>
+                        </div>
+                        <div class="customer-right-area">
+                            <div class="customer-balance" onclick="openCustomerDetail('${c.id}')" style="color: ${bakiye > 0 ? 'var(--success-color)' : (bakiye < 0 ? 'var(--danger-color)' : 'var(--text-muted)')};">
+                                ${formatCurrency(bakiye)}
+                            </div>
+                            <div class="cust-action-btns">
+                                <button class="btn-sm-icon" onclick="editCustomer('${c.id}')" title="Düzenle"><i class="fa-solid fa-pen"></i></button>
+                                <button class="btn-sm-icon btn-sm-del" onclick="deleteCustomer('${c.id}')" title="Sil"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                    listEl.appendChild(item);
+                });
+            }
 
             document.getElementById('totalAlacak').innerText = formatCurrency(totalAlacak);
             document.getElementById('totalBorc').innerText = formatCurrency(totalBorc);
@@ -929,35 +921,36 @@
             const histEl = document.getElementById('txHistoryList');
             histEl.innerHTML = '';
 
-            custTx.sort((a,b) => new Date(b.date) - new Date(a.date));
+            // En son atılan / en güncel tarih her zaman en üstte
+            custTx.sort((a, b) => parseTxDateToTimestamp(b) - parseTxDateToTimestamp(a));
 
             custTx.forEach(t => {
-                let displayAmount = Number(t.amount);
+                const amt = Number(t.amount) || 0;
                 let colorStyle = 'var(--success-color)';
                 let sign = '+';
                 let typeLabel = 'Satış / Veresiye (Alacak)';
 
                 if (t.type === 'satis') {
-                    toplamBorc += Number(t.amount);
-                    bakiye += Number(t.amount);
+                    toplamBorc += amt;
+                    bakiye += amt;
                     colorStyle = 'var(--success-color)';
                     sign = '+';
                     typeLabel = 'Müşteri Borçlandırıldı (Alacak)';
                 } else if (t.type === 'tahsilat') {
-                    toplamOdeme += Number(t.amount);
-                    bakiye -= Number(t.amount);
+                    toplamOdeme += amt;
+                    bakiye -= amt;
                     colorStyle = 'var(--danger-color)';
                     sign = '-';
                     typeLabel = 'Müşteriden Tahsilat Alındı';
                 } else if (t.type === 'bizim_borc') {
-                    toplamBorc += Number(t.amount);
-                    bakiye -= Number(t.amount);
+                    toplamBorc += amt;
+                    bakiye -= amt;
                     colorStyle = 'var(--danger-color)';
                     sign = '-';
                     typeLabel = 'Bizim Borcumuz (Tedarikçi)';
                 } else if (t.type === 'bizim_odeme') {
-                    toplamOdeme += Number(t.amount);
-                    bakiye += Number(t.amount);
+                    toplamOdeme += amt;
+                    bakiye += amt;
                     colorStyle = 'var(--success-color)';
                     sign = '+';
                     typeLabel = 'Bizim Ödememiz (Tedarikçiye Ödedik)';
@@ -967,19 +960,22 @@
                 row.className = 'tx-item';
                 row.innerHTML = `
                     <div>
-                        <div class="tx-desc">${t.desc}</div>
+                        <div class="tx-desc">${escapeHtml(t.desc)}</div>
                         <div class="tx-sub-info">
-                            <span><i class="fa-solid fa-tag"></i> ${typeLabel}</span>
-                            ${t.paymentMethod ? '<span>• Ödeme: ' + t.paymentMethod + '</span>' : ''}
-                            ${t.dueDate ? '<span>• Vade: ' + t.dueDate + '</span>' : ''}
+                            <span><i class="fa-solid fa-tag"></i> ${escapeHtml(typeLabel)}</span>
+                            ${t.paymentMethod ? '<span>• Ödeme: ' + escapeHtml(t.paymentMethod) + '</span>' : ''}
+                            ${t.plate ? '<span>• Plaka: ' + escapeHtml(t.plate) + '</span>' : ''}
+                            ${t.driver ? '<span>• Şoför: ' + escapeHtml(t.driver) + '</span>' : ''}
+                            ${t.dueDate ? '<span>• Vade: ' + escapeHtml(t.dueDate) + '</span>' : ''}
                         </div>
-                        <div class="tx-date">${t.date || ''}</div>
+                        <div class="tx-date">${escapeHtml(t.date || '')}</div>
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount" style="color: ${colorStyle};">
-                            ${sign}${formatCurrency(displayAmount)}
+                            ${sign}${formatCurrency(amt)}
                         </div>
-                        <button class="btn-sm-icon btn-sm-del" onclick="deleteTx('${t.id}')"><i class="fa-solid fa-trash"></i></button>
+                        <button class="btn-sm-icon" onclick="editTx('${t.id}')" title="Düzenle"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn-sm-icon btn-sm-del" onclick="deleteTx('${t.id}')" title="Sil"><i class="fa-solid fa-trash"></i></button>
                     </div>
                 `;
                 histEl.appendChild(row);
@@ -992,262 +988,15 @@
             document.getElementById('customerDetailModal').style.display = 'flex';
         }
 
-        // KASA / GELİR GİDER YÖNETİMİ 
-        function openAddKasaModal() {
-            document.getElementById('editingKasaId').value = '';
-            document.getElementById('kasaDesc').value = '';
-            document.getElementById('kasaAmount').value = '';
-            document.getElementById('kasaType').value = 'gelir';
-            document.getElementById('kasaUser').value = 'Tamer ÇELEBİ';
-            document.getElementById('kasaMethod').value = 'Nakit';
-
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('kasaDate').value = today;
-
-            document.getElementById('kasaModalTitle').innerHTML = '<i class="fa-solid fa-cash-register"></i> Günlük Gelir / Gider Kaydı';
-            document.getElementById('addKasaModal').style.display = 'flex';
-        }
-
-        function editKasaRecord(id) {
-            const k = kasaRecords.find(x => x.id === id);
-            if (!k) return;
-
-            document.getElementById('editingKasaId').value = k.id;
-            document.getElementById('kasaUser').value = k.user || 'Tamer ÇELEBİ';
-            document.getElementById('kasaType').value = k.type || 'gelir';
-            document.getElementById('kasaDesc').value = k.desc || '';
-            document.getElementById('kasaMethod').value = k.method || 'Nakit';
-            document.getElementById('kasaAmount').value = k.amount || '';
-
-            if (k.rawDate) {
-                document.getElementById('kasaDate').value = k.rawDate;
-            } else {
-                document.getElementById('kasaDate').value = new Date().toISOString().split('T')[0];
-            }
-            
-            document.getElementById('kasaModalTitle').innerHTML = '<i class="fa-solid fa-pen"></i> Gelir / Gider Düzenle';
-            document.getElementById('addKasaModal').style.display = 'flex';
-        }
-
-        async function saveKasaRecord() {
-            const editingId = document.getElementById('editingKasaId').value;
-            const selectedDateInput = document.getElementById('kasaDate').value;
-            const user = document.getElementById('kasaUser').value;
-            const type = document.getElementById('kasaType').value;
-            const desc = document.getElementById('kasaDesc').value.trim();
-            const method = document.getElementById('kasaMethod').value;
-            const amount = parseFloat(document.getElementById('kasaAmount').value);
-
-            if (!selectedDateInput) {
-                alert('Lütfen işlem tarihi seçin!');
-                return;
-            }
-            if (!desc) { 
-                alert('Açıklama / Yapılan iş zorunludur!'); 
-                document.getElementById('kasaDesc').focus();
-                return; 
-            }
-            if (!method) { 
-                alert('Lütfen ödeme yöntemi seçin!'); 
-                return; 
-            }
-            if (!amount || isNaN(amount) || amount <= 0) { 
-                alert('Lütfen geçerli bir tutar girin!'); 
-                document.getElementById('kasaAmount').focus();
-                return; 
-            }
-
-            const id = editingId ? editingId : 'kasa_' + Date.now();
-            const now = new Date();
-            const timeStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-
-            const dateParts = selectedDateInput.split('-');
-            const dateStr = `${dateParts[2]}.${dateParts[1]}.${dateParts[0]}`;
-
-            const newRecord = { 
-                id, 
-                user, 
-                type, 
-                desc, 
-                method, 
-                amount: Number(amount), 
-                date: dateStr + ' ' + timeStr, 
-                rawDate: selectedDateInput,
-                timestamp: new Date(selectedDateInput + 'T' + timeStr).getTime() 
-            };
-
-            const index = kasaRecords.findIndex(x => x.id === id);
-            if (index >= 0) {
-                kasaRecords[index] = newRecord;
-            } else {
-                kasaRecords.unshift(newRecord);
-            }
-
-            localStorage.setItem('celebi_local_kasa', JSON.stringify(kasaRecords));
-            renderKasa();
-            renderAnaliz();
-            closeModal('addKasaModal');
-
-            try {
-                await window.setDoc(window.doc(window.db, "kasa", id), newRecord, { merge: true });
-            } catch (error) {
-                console.error("Firebase kayıt uyarısı:", error);
-            }
-        }
-
-        async function deleteKasaRecord(id) {
-            if (confirm("Bu kasa kaydını silmek istediğinize emin misiniz?")) {
-                kasaRecords = kasaRecords.filter(x => x.id !== id);
-                localStorage.setItem('celebi_local_kasa', JSON.stringify(kasaRecords));
-                renderKasa();
-                renderAnaliz();
-
-                try {
-                    await window.deleteDoc(window.doc(window.db, "kasa", id));
-                } catch(e){}
-            }
-        }
-
-        function renderKasa() {
-            const listEl = document.getElementById('kasaList');
-            const dateSearchInput = document.getElementById('searchKasaDateInput') ? document.getElementById('searchKasaDateInput').value.toLowerCase().trim() : '';
-            if (!listEl) return;
-            listEl.innerHTML = '';
-
-            let totalGelir = 0;
-            let totalGider = 0;
-            const grouped = {};
-
-            kasaRecords.forEach(k => {
-                const amt = Number(k.amount) || 0;
-                
-                if (k.type === 'gelir') {
-                    totalGelir += amt;
-                } else if (k.type === 'gider') {
-                    totalGider += amt;
-                }
-
-                let dateKey = "Tarihsiz";
-                if (k.rawDate) {
-                    const p = k.rawDate.split('-');
-                    if (p.length === 3) {
-                        dateKey = `${p[2]}.${p[1]}.${p[0]}`;
-                    }
-                } else if (k.date) {
-                    const parts = k.date.split(' ');
-                    dateKey = parts[0] ? parts[0].replace(',', '').trim() : k.date;
-                }
-
-                const fullText = (dateKey + " " + (k.desc || '') + " " + (k.user || '')).toLowerCase();
-                if (dateSearchInput && !fullText.includes(dateSearchInput)) {
-                    return;
-                }
-
-                if (!grouped[dateKey]) {
-                    grouped[dateKey] = { items: [], dayGelir: 0, dayGider: 0 };
-                }
-
-                grouped[dateKey].items.push(k);
-                if (k.type === 'gelir') {
-                    grouped[dateKey].dayGelir += amt;
-                } else if (k.type === 'gider') {
-                    grouped[dateKey].dayGider += amt;
-                }
-            });
-
-            document.getElementById('kasaTotalGelir').innerText = formatCurrency(totalGelir);
-            document.getElementById('kasaTotalGider').innerText = formatCurrency(totalGider);
-            document.getElementById('kasaNet').innerText = formatCurrency(totalGelir - totalGider);
-
-            const sortedDates = Object.keys(grouped).sort((a,b) => {
-                if (a === "Tarihsiz") return 1;
-                if (b === "Tarihsiz") return -1;
-                const pA = a.split('.').reverse().join('-');
-                const pB = b.split('.').reverse().join('-');
-                return pB.localeCompare(pA);
-            });
-
-            if (sortedDates.length === 0) {
-                listEl.innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: 20px; background: var(--card-bg); border-radius: 8px; border: 1px solid var(--card-border);">Kayıtlı gelir veya gider bulunmuyor.</div>';
-                return;
-            }
-
-            sortedDates.forEach(dateKey => {
-                const group = grouped[dateKey];
-                const dayNet = group.dayGelir - group.dayGider;
-
-                const card = document.createElement('div');
-                card.className = 'day-group-card';
-                card.innerHTML = `
-                    <div class="day-group-title" onclick="toggleDayGroup(this)">
-                        <span><i class="fa-solid fa-calendar-day"></i> TARİH: ${dateKey}</span>
-                        <div class="day-summary-badges">
-                            <span style="color: var(--success-color);">Gelir: +${formatCurrency(group.dayGelir)}</span> | 
-                            <span style="color: var(--danger-color);">Gider: -${formatCurrency(group.dayGider)}</span> | 
-                            <span style="color: ${dayNet >= 0 ? 'var(--success-color)' : 'var(--danger-color)'}; font-weight: bold;">Net: ${formatCurrency(dayNet)}</span>
-                            <i class="fa-solid fa-chevron-up" style="margin-left: 8px;"></i>
-                        </div>
-                    </div>
-                    <div class="day-group-content" style="display: flex;">
-                        ${group.items.map(k => `
-                            <div class="tx-item">
-                                <div>
-                                    <div class="tx-desc">${k.desc}</div>
-                                    <div class="tx-sub-info">
-                                        <span><i class="fa-solid fa-tag"></i> ${k.type === 'gelir' ? 'Gelir' : 'Gider'}</span>
-                                        <span>• ${k.method || 'Nakit'}</span>
-                                        <span style="color: var(--accent-purple); font-weight: bold;">• Ekleyen: ${k.user || 'Tamer ÇELEBİ'}</span>
-                                    </div>
-                                    <div class="tx-date"><i class="fa-regular fa-clock"></i> Saat: ${k.date ? (k.date.split(' ')[1] || '') : ''}</div>
-                                </div>
-                                <div class="tx-right">
-                                    <div class="tx-amount" style="color: ${k.type === 'gelir' ? 'var(--success-color)' : 'var(--danger-color)'};">
-                                        ${k.type === 'gelir' ? '+' : '-'}${formatCurrency(k.amount)}
-                                    </div>
-                                    <button class="btn-sm-icon" onclick="editKasaRecord('${k.id}')"><i class="fa-solid fa-pen"></i></button>
-                                    <button class="btn-sm-icon btn-sm-del" onclick="deleteKasaRecord('${k.id}')"><i class="fa-solid fa-trash"></i></button>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                `;
-                listEl.appendChild(card);
-            });
-        }
-
-        function toggleDayGroup(headerEl) {
-            const contentEl = headerEl.nextElementSibling;
-            const iconEl = headerEl.querySelector('.fa-chevron-down, .fa-chevron-up');
-            if (contentEl.style.display === 'none' || contentEl.classList.contains('collapsed')) {
-                contentEl.classList.remove('collapsed');
-                contentEl.style.display = 'flex';
-                if (iconEl) iconEl.className = 'fa-solid fa-chevron-up';
-            } else {
-                contentEl.classList.add('collapsed');
-                contentEl.style.display = 'none';
-                if (iconEl) iconEl.className = 'fa-solid fa-chevron-down';
-            }
-        }
-
         function renderAnaliz() {
             let toplamCiro = 0;
             let toplamAlacak = 0;
             let toplamHarcama = 0;
 
             transactions.forEach(t => {
-                if (t.type === 'tahsilat') {
-                    toplamCiro += Number(t.amount) || 0;
-                }
-            });
-
-            kasaRecords.forEach(k => {
-                const amt = Number(k.amount) || 0;
-                if (k.type === 'gelir') {
-                    toplamCiro += amt;
-                }
-                if (k.type === 'gider') {
-                    toplamHarcama += amt;
-                }
+                const amt = Number(t.amount) || 0;
+                if (t.type === 'tahsilat') toplamCiro += amt;
+                if (t.type === 'bizim_odeme') toplamHarcama += amt;
             });
 
             customers.forEach(c => {
@@ -1268,7 +1017,7 @@
             document.getElementById('anCiro').innerText = formatCurrency(toplamCiro);
             document.getElementById('anAlacak').innerText = formatCurrency(toplamAlacak);
             document.getElementById('anGider').innerText = formatCurrency(toplamHarcama);
-            
+
             const netEl = document.getElementById('anNetKar');
             netEl.innerText = formatCurrency(netKarZarar);
             netEl.style.color = netKarZarar >= 0 ? 'var(--success-color)' : 'var(--danger-color)';
@@ -1276,7 +1025,6 @@
 
         function checkVadeDates() {
             const vadeList = [];
-
             transactions.forEach(t => {
                 if (t.dueDate) {
                     const c = customers.find(x => x.id === t.customerId);
@@ -1295,20 +1043,15 @@
             }
 
             vadeList.sort((a,b) => new Date(a.dueDate) - new Date(b.dueDate));
-
             vadeList.forEach(v => {
                 const row = document.createElement('div');
                 row.className = 'tx-item';
                 row.innerHTML = `
                     <div>
-                        <div class="tx-desc">${v.customerName} - ${v.desc}</div>
-                        <div class="tx-sub-info">
-                            <span><i class="fa-solid fa-calendar"></i> Vade Tarihi: ${v.dueDate}</span>
-                        </div>
+                        <div class="tx-desc">${escapeHtml(v.customerName)} - ${escapeHtml(v.desc)}</div>
+                        <div class="tx-sub-info"><span><i class="fa-solid fa-calendar"></i> Vade Tarihi: ${escapeHtml(v.dueDate)}</span></div>
                     </div>
-                    <div class="tx-right">
-                        <div class="tx-amount" style="color: var(--accent-yellow);">${formatCurrency(v.amount)}</div>
-                    </div>
+                    <div class="tx-right"><div class="tx-amount" style="color: var(--accent-yellow);">${formatCurrency(v.amount)}</div></div>
                 `;
                 container.appendChild(row);
             });
@@ -1330,7 +1073,7 @@
             if (!activeCustomer) return;
 
             const custTx = transactions.filter(t => t.customerId === activeCustomer.id);
-            custTx.sort((a, b) => new Date(a.date) - new Date(b.date));
+            custTx.sort((a, b) => parseTxDateToTimestamp(a) - parseTxDateToTimestamp(b));
 
             let bakiye = 0, toplamBorc = 0, toplamOdeme = 0;
             let rowsHtml = '';
@@ -1340,35 +1083,24 @@
                 let typeLabel = '';
                 const amt = Number(t.amount) || 0;
 
-                if (t.type === 'satis') {
-                    toplamBorc += amt;
-                    bakiye += amt;
-                    sign = '+';
-                    typeLabel = 'Satış / Veresiye';
-                } else if (t.type === 'tahsilat') {
-                    toplamOdeme += amt;
-                    bakiye -= amt;
-                    sign = '-';
-                    typeLabel = 'Tahsilat (Ödeme Aldık)';
-                } else if (t.type === 'bizim_borc') {
-                    toplamBorc += amt;
-                    bakiye -= amt;
-                    sign = '-';
-                    typeLabel = 'Bizim Borcumuz';
-                } else if (t.type === 'bizim_odeme') {
-                    toplamOdeme += amt;
-                    bakiye += amt;
-                    sign = '+';
-                    typeLabel = 'Bizim Ödememiz';
-                }
+                if (t.type === 'satis') { toplamBorc += amt; bakiye += amt; sign = '+'; typeLabel = 'Satış / Veresiye'; }
+                else if (t.type === 'tahsilat') { toplamOdeme += amt; bakiye -= amt; sign = '-'; typeLabel = 'Tahsilat (Ödeme Aldık)'; }
+                else if (t.type === 'bizim_borc') { toplamBorc += amt; bakiye -= amt; sign = '-'; typeLabel = 'Bizim Borcumuz'; }
+                else if (t.type === 'bizim_odeme') { toplamOdeme += amt; bakiye += amt; sign = '+'; typeLabel = 'Bizim Ödememiz'; }
+
+                const extras = [
+                    t.paymentMethod ? `Ödeme: ${t.paymentMethod}` : '',
+                    t.plate ? `Plaka: ${t.plate}` : '',
+                    t.driver ? `Şoför: ${t.driver}` : ''
+                ].filter(Boolean).join(' • ');
 
                 const amountColor = sign === '+' ? '#15803d' : '#b91c1c';
                 rowsHtml += `
                     <tr>
                         <td class="num">${index + 1}</td>
                         <td>${escapeHtml(t.date || '-')}</td>
-                        <td class="desc"><b>${escapeHtml(t.desc || '-')}</b></td>
-                        <td>${escapeHtml(typeLabel)}${t.paymentMethod ? ' (' + escapeHtml(t.paymentMethod) + ')' : ''}</td>
+                        <td class="desc"><b>${escapeHtml(t.desc || '-')}</b>${extras ? `<div style="font-size:11px;color:#475569;">${escapeHtml(extras)}</div>` : ''}</td>
+                        <td>${escapeHtml(typeLabel)}</td>
                         <td class="money" style="color:${amountColor};">${sign}${escapeHtml(formatCurrency(amt))}</td>
                         <td class="money">${escapeHtml(formatCurrency(bakiye))}</td>
                     </tr>
@@ -1388,11 +1120,7 @@
 
             let activeLogoSrc = savedLogoData;
             if (!activeLogoSrc) {
-                try {
-                    activeLogoSrc = localStorage.getItem('celebi_ekstre_logo_data') || '';
-                } catch (e) {
-                    activeLogoSrc = '';
-                }
+                try { activeLogoSrc = localStorage.getItem('celebi_ekstre_logo_data') || ''; } catch (e) { activeLogoSrc = ''; }
             }
 
             const safeLogoSrc = (activeLogoSrc && activeLogoSrc.startsWith('data:image/')) ? activeLogoSrc : '';
@@ -1404,214 +1132,41 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Çelebi Oto Lastik - ${escapeHtml(activeCustomer.name)} Ekstre</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    background: #eef2f6;
-    color: #0f172a;
-    padding: 16px;
-    line-height: 1.45;
-    font-size: 14px;
-  }
-  .sheet {
-    width: 820px;
-    min-width: 780px;
-    margin: 0 auto;
-    background: #ffffff;
-    border: 2px solid #1e1b4b;
-    border-radius: 12px;
-    padding: 20px;
-  }
-  .top-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-    color: #ffffff;
-    border-radius: 10px;
-    padding: 14px 18px;
-    border-bottom: 3px solid #f59e0b;
-    margin-bottom: 14px;
-  }
-  .brand-left {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .logo-box {
-    width: 58px;
-    height: 58px;
-    border-radius: 10px;
-    background: rgba(245, 158, 11, 0.14);
-    border: 1.5px solid #f59e0b;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .logo-frame {
-    width: 64px;
-    height: 64px;
-    border-radius: 10px;
-    background: #ffffff;
-    border: 2px solid #f59e0b;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px;
-    flex-shrink: 0;
-    overflow: hidden;
-  }
-  .logo-img {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    display: block;
-  }
-  .badge {
-    display: inline-block;
-    background: #f59e0b;
-    color: #0f172a;
-    font-size: 10.5px;
-    font-weight: 900;
-    padding: 2px 8px;
-    border-radius: 4px;
-    letter-spacing: 0.4px;
-    margin-bottom: 4px;
-  }
-  h1 {
-    font-size: 20px;
-    font-weight: 900;
-    color: #ffffff;
-    line-height: 1.2;
-  }
-  .slogan {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #fbbf24;
-    font-style: italic;
-    margin-top: 2px;
-  }
-  .meta-right {
-    text-align: right;
-    font-size: 12.5px;
-    color: #e2e8f0;
-    line-height: 1.55;
-    white-space: nowrap;
-  }
-  .meta-right b {
-    color: #fbbf24;
-  }
-  .cust-box {
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-left: 4px solid #1e1b4b;
-    border-radius: 8px;
-    padding: 12px 16px;
-    margin-bottom: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-  }
-  .cust-label {
-    font-size: 11px;
-    font-weight: 800;
-    color: #64748b;
-    text-transform: uppercase;
-  }
-  .cust-name {
-    font-size: 17px;
-    font-weight: 900;
-    color: #0f172a;
-    margin-top: 2px;
-  }
-  .cust-phone {
-    font-size: 13px;
-    color: #475569;
-    margin-top: 2px;
-  }
-  .cust-count {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #1e1b4b;
-    background: #e2e8f0;
-    padding: 6px 12px;
-    border-radius: 6px;
-    white-space: nowrap;
-  }
-  .sec-title {
-    font-size: 15px;
-    font-weight: 900;
-    color: #1e1b4b;
-    margin-bottom: 8px;
-    padding-bottom: 4px;
-    border-bottom: 1.5px solid #e2e8f0;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-    margin-bottom: 16px;
-  }
-  th {
-    background: #1e1b4b;
-    color: #ffffff;
-    padding: 9px 8px;
-    text-align: left;
-    border: 1px solid #1e1b4b;
-    font-size: 12.5px;
-    white-space: nowrap;
-  }
-  td {
-    padding: 8px 8px;
-    border: 1px solid #cbd5e1;
-    vertical-align: top;
-  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #eef2f6; color: #0f172a; padding: 16px; line-height: 1.45; font-size: 14px; }
+  .sheet { width: 820px; min-width: 780px; margin: 0 auto; background: #ffffff; border: 2px solid #1e1b4b; border-radius: 12px; padding: 20px; }
+  .top-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); color: #ffffff; border-radius: 10px; padding: 14px 18px; border-bottom: 3px solid #f59e0b; margin-bottom: 14px; }
+  .brand-left { display: flex; align-items: center; gap: 14px; }
+  .logo-box { width: 58px; height: 58px; border-radius: 10px; background: rgba(245, 158, 11, 0.14); border: 1.5px solid #f59e0b; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .logo-frame { width: 64px; height: 64px; border-radius: 10px; background: #ffffff; border: 2px solid #f59e0b; display: flex; align-items: center; justify-content: center; padding: 4px; flex-shrink: 0; overflow: hidden; }
+  .logo-img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .badge { display: inline-block; background: #f59e0b; color: #0f172a; font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 4px; margin-bottom: 4px; }
+  h1 { font-size: 20px; font-weight: 900; color: #ffffff; }
+  .slogan { font-size: 12.5px; font-weight: 600; color: #fbbf24; font-style: italic; margin-top: 2px; }
+  .meta-right { text-align: right; font-size: 12.5px; color: #e2e8f0; white-space: nowrap; }
+  .meta-right b { color: #fbbf24; }
+  .cust-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #1e1b4b; border-radius: 8px; padding: 12px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .cust-label { font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; }
+  .cust-name { font-size: 17px; font-weight: 900; color: #0f172a; margin-top: 2px; }
+  .cust-phone { font-size: 13px; color: #475569; margin-top: 2px; }
+  .cust-count { font-size: 12.5px; font-weight: 700; color: #1e1b4b; background: #e2e8f0; padding: 6px 12px; border-radius: 6px; }
+  .sec-title { font-size: 15px; font-weight: 900; color: #1e1b4b; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1.5px solid #e2e8f0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
+  th { background: #1e1b4b; color: #ffffff; padding: 9px 8px; text-align: left; border: 1px solid #1e1b4b; font-size: 12.5px; }
+  td { padding: 8px 8px; border: 1px solid #cbd5e1; vertical-align: top; }
   tr:nth-child(even) td { background: #f8fafc; }
   td.num { text-align: center; font-weight: 700; width: 36px; }
   td.money, th.money { text-align: right; white-space: nowrap; font-weight: 800; }
-  .summary-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-  .sum-card {
-    padding: 11px 12px;
-    border-radius: 8px;
-    text-align: center;
-  }
-  .sum-title {
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.3px;
-    margin-bottom: 4px;
-  }
-  .sum-val {
-    font-size: 15.5px;
-    font-weight: 900;
-    white-space: nowrap;
-  }
+  .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .sum-card { padding: 11px 12px; border-radius: 8px; text-align: center; }
+  .sum-title { font-size: 11px; font-weight: 800; margin-bottom: 4px; }
+  .sum-val { font-size: 15.5px; font-weight: 900; }
   .sum-borc { background: #ecfdf5; border: 1px solid #10b981; color: #047857; }
   .sum-odeme { background: #fef2f2; border: 1px solid #ef4444; color: #b91c1c; }
   .sum-bakiye { background: #fffbeb; border: 1px solid #f59e0b; color: #b45309; }
-  .foot {
-    padding-top: 10px;
-    border-top: 1px solid #cbd5e1;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    font-size: 12px;
-    color: #64748b;
-  }
+  .foot { padding-top: 10px; border-top: 1px solid #cbd5e1; display: flex; justify-content: space-between; font-size: 12px; color: #64748b; }
 </style>
 </head>
 <body>
@@ -1631,7 +1186,6 @@
         <div><b>Hareket:</b> ${custTx.length} adet</div>
       </div>
     </div>
-
     <div class="cust-box">
       <div>
         <div class="cust-label">Sayın Müşteri / Firma</div>
@@ -1640,54 +1194,28 @@
       </div>
       <div class="cust-count">Toplam ${custTx.length} Hareket</div>
     </div>
-
     <div class="sec-title">HESAP HAREKETLERİ DÖKÜMÜ</div>
     <table>
       <thead>
         <tr>
-          <th>#</th>
-          <th>Tarih</th>
-          <th>Açıklama</th>
-          <th>Tür</th>
-          <th class="money">Tutar</th>
-          <th class="money">Bakiye</th>
+          <th>#</th><th>Tarih</th><th>Açıklama</th><th>Tür</th><th class="money">Tutar</th><th class="money">Bakiye</th>
         </tr>
       </thead>
-      <tbody>
-        ${rowsHtml || '<tr><td colspan="6" style="text-align:center;">Kayıtlı hareket yok.</td></tr>'}
-      </tbody>
+      <tbody>${rowsHtml || '<tr><td colspan="6" style="text-align:center;">Kayıtlı hareket yok.</td></tr>'}</tbody>
     </table>
-
     <div class="summary-grid">
-      <div class="sum-card sum-borc">
-        <div class="sum-title">TOPLAM BORÇ / ALACAK</div>
-        <div class="sum-val">${escapeHtml(formatCurrency(toplamBorc))}</div>
-      </div>
-      <div class="sum-card sum-odeme">
-        <div class="sum-title">TOPLAM ÖDEME</div>
-        <div class="sum-val">${escapeHtml(formatCurrency(toplamOdeme))}</div>
-      </div>
-      <div class="sum-card sum-bakiye">
-        <div class="sum-title">GÜNCEL NET BAKİYE</div>
-        <div class="sum-val">${escapeHtml(formatCurrency(bakiye))}</div>
-      </div>
+      <div class="sum-card sum-borc"><div class="sum-title">TOPLAM BORÇ / ALACAK</div><div class="sum-val">${escapeHtml(formatCurrency(toplamBorc))}</div></div>
+      <div class="sum-card sum-odeme"><div class="sum-title">TOPLAM ÖDEME</div><div class="sum-val">${escapeHtml(formatCurrency(toplamOdeme))}</div></div>
+      <div class="sum-card sum-bakiye"><div class="sum-title">GÜNCEL NET BAKİYE</div><div class="sum-val">${escapeHtml(formatCurrency(bakiye))}</div></div>
     </div>
-
-    <div class="foot">
-      <span>Çelebi Oto Lastik Cari Hesap Sistemi</span>
-      <span>Bilgi Amaçlı Hesap Ekstresidir</span>
-    </div>
+    <div class="foot"><span>Çelebi Oto Lastik Cari Hesap Sistemi</span><span>Bilgi Amaçlı Hesap Ekstresidir</span></div>
   </div>
 </body>
 </html>`;
 
             const cleanName = activeCustomer.name
-                .replace(/[çÇ]/g, 'c')
-                .replace(/[ğĞ]/g, 'g')
-                .replace(/[ıİ]/g, 'i')
-                .replace(/[öÖ]/g, 'o')
-                .replace(/[şŞ]/g, 's')
-                .replace(/[üÜ]/g, 'u')
+                .replace(/[çÇ]/g, 'c').replace(/[ğĞ]/g, 'g').replace(/[ıİ]/g, 'i')
+                .replace(/[öÖ]/g, 'o').replace(/[şŞ]/g, 's').replace(/[üÜ]/g, 'u')
                 .replace(/[^a-zA-Z0-9_-]+/g, '_');
 
             const fileName = `Celebi_Oto_Lastik_${cleanName}_Ekstre.html`;
@@ -1696,10 +1224,7 @@
 
             try {
                 if (navigator.share && navigator.canShare && navigator.canShare({ files: [docFile] })) {
-                    await navigator.share({
-                        files: [docFile],
-                        title: fileName
-                    });
+                    await navigator.share({ files: [docFile], title: fileName });
                 } else {
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
@@ -1712,9 +1237,7 @@
                     alert('Ekstre belgesi indirildi. WhatsApp\'ta "+" -> "Belge" seçerek gönderebilirsiniz.');
                 }
             } catch (err) {
-                if (err && err.name === 'AbortError') {
-                    return;
-                }
+                if (err && err.name === 'AbortError') return;
                 alert('Belge paylaşılırken bir sorun oluştu, lütfen tekrar deneyin.');
             }
         }
@@ -1742,11 +1265,33 @@
 
         function openTxModal() {
             document.getElementById('editingTxId').value = '';
+            document.getElementById('txModalTitle').innerHTML = '<i class="fa-solid fa-file-signature"></i> Yeni Cari İşlem Ekle';
             document.getElementById('txDesc').value = '';
+            document.getElementById('txPlate').value = '';
+            document.getElementById('txDriver').value = '';
             document.getElementById('txAmount').value = '';
+            document.getElementById('txPaymentMethod').value = '';
             document.getElementById('txDueDate').value = '';
             document.getElementById('txType').value = 'satis';
+            document.getElementById('txDateInput').value = dateStrToInputValue('');
             togglePaymentMethodField('satis');
+            document.getElementById('addTxModal').style.display = 'flex';
+        }
+
+        function editTx(id) {
+            const t = transactions.find(x => x.id === id);
+            if (!t) return;
+            document.getElementById('editingTxId').value = t.id;
+            document.getElementById('txModalTitle').innerHTML = '<i class="fa-solid fa-pen"></i> Cari İşlemi Düzenle';
+            document.getElementById('txType').value = t.type || 'satis';
+            document.getElementById('txDesc').value = t.desc || '';
+            document.getElementById('txPlate').value = t.plate || '';
+            document.getElementById('txDriver').value = t.driver || '';
+            document.getElementById('txPaymentMethod').value = t.paymentMethod || '';
+            document.getElementById('txDateInput').value = dateStrToInputValue(t.date);
+            document.getElementById('txDueDate').value = t.dueDate || '';
+            document.getElementById('txAmount').value = t.amount ?? '';
+            togglePaymentMethodField(t.type || 'satis');
             document.getElementById('addTxModal').style.display = 'flex';
         }
 
@@ -1761,27 +1306,35 @@
 
         async function saveTransaction() {
             if (!activeCustomer) return;
+            const editingId = document.getElementById('editingTxId').value;
             const type = document.getElementById('txType').value;
             const desc = document.getElementById('txDesc').value.trim();
+            const plate = document.getElementById('txPlate').value.trim();
+            const driver = document.getElementById('txDriver').value.trim();
             const amount = parseFloat(document.getElementById('txAmount').value);
             const paymentMethod = document.getElementById('txPaymentMethod').value;
             const dueDate = document.getElementById('txDueDate').value;
+            const txDateInput = document.getElementById('txDateInput').value;
 
             if (!desc) { alert('Açıklama / Yapılan iş zorunludur!'); return; }
             if (!amount || amount <= 0) { alert('Geçerli bir tutar girin!'); return; }
             if ((type === 'tahsilat' || type === 'bizim_odeme') && !paymentMethod) { alert('Lütfen ödeme yöntemi seçin!'); return; }
 
-            const id = 'tx_' + Date.now();
-            const now = new Date();
-            const day = String(now.getDate()).padStart(2, '0');
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const year = now.getFullYear();
-            const dateStr = `${day}.${month}.${year} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            const id = editingId || ('tx_' + Date.now());
+            const { dateStr, timestamp } = inputValueToDateStr(txDateInput);
 
             await window.setDoc(window.doc(window.db, "transactions", id), {
                 customerId: activeCustomer.id,
-                type, desc, amount: Number(amount) || 0, paymentMethod, dueDate, date: dateStr
-            });
+                type,
+                desc,
+                plate,
+                driver,
+                amount: Number(amount) || 0,
+                paymentMethod: (type === 'tahsilat' || type === 'bizim_odeme') ? paymentMethod : '',
+                dueDate,
+                date: dateStr,
+                timestamp
+            }, { merge: true });
 
             closeModal('addTxModal');
         }
@@ -1811,7 +1364,7 @@
                     else if (t.type === 'bizim_odeme') bakiye += amt;
                 });
 
-                const safeName = `"${c.name.replace(/"/g, '""')}"`;
+                const safeName = `"${(c.name || '').replace(/"/g, '""')}"`;
                 const safePhone = `"${(c.phone || '').replace(/"/g, '""')}"`;
 
                 csvContent += `${safeName},${safePhone},${bakiye.toFixed(2)}\n`;
@@ -1820,7 +1373,7 @@
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement("a");
             const url = URL.createObjectURL(blob);
-            
+
             const today = new Date().toISOString().split('T')[0];
             link.setAttribute("href", url);
             link.setAttribute("download", `Celebi_Oto_Lastik_Cari_Yedek_${today}.csv`);
